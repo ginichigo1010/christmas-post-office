@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 사주 궁합</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&family=Homemade+Apple&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 장난스러운 크리스마스 이브 자정의 사주 궁합 창구
+   IDEA: 우체국 사주 명식표, 그리고 빨간 우체통에서 뽑혀 나오는 궁합 영수증
+   PICTURE: 두 사람의 오행 캐릭터가 궁합에 따라 껴안고, 손잡고, 하이파이브하고, 등 돌린 장면
+   COLOUR and TYPE: 밤 남색, 별빛 금색, 우체통 빨강, 종이 베이지 / Jua + Gowun Dodum + Nanum Gothic Coding(영수증)
+   LAYOUT: 한 칼럼: 정보 입력 → 사주 풀이와 캐릭터 → 우체통 영수증 */
+:root{color-scheme:dark;--bg:#0d1633;--ink:#f4efe3;--soft:#b9c2dd;--gold:#f2c14e;--red:#c8363b;--green:#2f8a52;--paper:#f6eedb;--pi:#3a2a1c;--line:#2a3a75}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2a0c08;color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 16px 48px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+h1{font:400 clamp(28px,4vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+.sub{margin:2px 0 0;color:var(--soft);font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.steps li{padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
+.steps li.on{background:var(--gold);color:var(--pi);border-color:var(--gold)}
+.card{background:var(--paper);color:var(--pi);border-radius:16px;padding:22px;box-shadow:0 10px 30px #0006;position:relative;margin-bottom:16px}
+.card::before{content:"";position:absolute;inset:8px;border:1.5px dashed #c9b48c;border-radius:12px;pointer-events:none}
+.card h2{font:400 24px/1.2 Jua,sans-serif;margin:0 0 4px;color:var(--red)}
+.hint{margin:0 0 12px;font-size:14px;color:#6e5a44}
+label{display:block;font-size:14px;margin:12px 0 6px;font-weight:700}
+input,select{width:100%;font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5px solid #cdb994;border-radius:8px;background:#fffaf0;color:var(--pi);min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.person{background:#fffaf0aa;border:1px solid #e3d2ad;border-radius:12px;padding:4px 14px 14px}
+.person h3{margin:10px 0 0;font:400 19px Jua,sans-serif;color:var(--green)}
+.go{margin-top:18px;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--red);color:#fff;font:400 19px Jua,sans-serif;cursor:pointer;box-shadow:0 4px 0 #8e2226}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #8e2226}
+.ghost{min-height:46px;border:1.5px solid #cdb994;background:transparent;border-radius:12px;color:#6e5a44;font:15px "Gowun Dodum",sans-serif;cursor:pointer;padding:0 16px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+.fine{font-size:12.5px;color:#8a7456;margin:12px 0 0}
+
+/* shelf background */
+.shelf{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:var(--h);background:#7e2c20;padding:0 6px;overflow:hidden}
+.shelf::after{content:"";position:fixed;inset:0;background:radial-gradient(70% 60% at 50% 45%,#0000 30%,#1a0604cc 100%);pointer-events:none}
+.cell{position:relative;border-left:9px solid #9b3a2c;border-bottom:15px solid #a9432f;background:linear-gradient(#240a07,#4a1a12 70%,#5a2216);box-shadow:inset 0 10px 14px #000a,inset -6px 0 8px #0006}
+.plate{position:absolute;left:50%;bottom:-12px;width:46%;height:9px;transform:translateX(-50%);background:linear-gradient(#e7d9a8,#a98d4f);border-radius:2px;box-shadow:0 1px 0 #0006}
+.it{position:absolute;bottom:4px;background:#e9dcc0;border-radius:2px;box-shadow:2px 2px 4px #0007}
+.it.pk{background:#cdae7c;height:40%;width:46%;left:30%}
+.it.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 47%,#7a5a33 47% 53%,#0000 53%),linear-gradient(#0000 47%,#7a5a33 47% 53%,#0000 53%)}
+.it.lt{height:62%;width:28%}
+.it.st{width:12px;height:12px;background:#c8363b;top:6px;right:6px;bottom:auto;box-shadow:none}
+.sign{display:block;text-align:center;background:linear-gradient(#8a2f22,#6e2418);border-radius:6px;padding:12px 16px 10px;box-shadow:0 8px 20px #0009,inset 0 2px 0 #b0503c;margin-bottom:22px}
+.sign b{display:block;font:700 clamp(20px,4.6vw,36px)/1.1 Cinzel,serif;color:#e9c46a;letter-spacing:.08em;text-shadow:0 2px 0 #3a0f08}
+.sign span{display:block;color:#f3d9c2;font-size:14px;margin-top:4px}
+/* envelope */
+.stage{min-height:calc(100vh - 170px);display:grid;place-items:center;padding:10px 0 30px}
+.letter{all:unset;cursor:pointer;display:block;width:min(100%,600px);margin:0 auto;transition:transform .3s}
+.letter:hover{transform:translateY(-6px) rotate(-1deg)}
+.letter:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.letter.fly{animation:fly .7s ease-in forwards}
+@keyframes fly{to{transform:translateY(-40px) scale(.6) rotate(-8deg);opacity:0}}
+.air{padding:15px;background:repeating-linear-gradient(-45deg,#c8363b 0 18px,#efe6d3 18px 30px,#2f4f9a 30px 48px,#efe6d3 48px 60px);border-radius:4px;box-shadow:0 18px 40px #000a}
+.envp{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 40%,#f3ebd9,#e6dac0);display:grid;place-items:center;text-align:center}
+.envp svg.tag{position:absolute;left:5%;top:9%;width:30%}
+.envp svg.stm{position:absolute;right:3%;top:6%;width:48%}
+.envp h2{margin:0;font:400 clamp(30px,7vw,60px)/1.3 "Homemade Apple",cursive;color:#23345f;transform:rotate(-4deg);padding-top:12%}
+.envp p{margin:4px 0 0;font:400 clamp(18px,3.4vw,24px) "Nanum Pen Script",cursive;color:#5b4a36}
+.tapme{text-align:center;color:#f3d9c2;font:400 22px "Nanum Pen Script",cursive;margin-top:16px}
+/* stamp paper form */
+.sheet{filter:drop-shadow(0 16px 30px #000b);width:min(100%,620px);margin:0 auto;animation:rise .6s ease-out}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.stp{--r:11px;background:radial-gradient(120% 100% at 50% 40%,#f7f2e7,#ebe1cc);padding:52px clamp(24px,6vw,52px) 44px;color:#3a2a1c;font:400 27px/2.05 "Nanum Pen Script",cursive;
+ -webkit-mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.stp{word-break:keep-all}
+.stp .date{text-align:right;color:#7a6650;font-size:22px;margin:0}
+.stp .ln{margin:0}
+.stp .to,.stp .from{font:400 30px "Homemade Apple",cursive;color:#23345f;margin-right:6px}
+.stp .from{display:inline-block;margin-top:14px}
+.stp input,.stp select{font:inherit;font-size:27px;color:#23345f;background:transparent;border:0;border-bottom:1.5px solid #b9a98a;border-radius:0;padding:0 4px;min-height:44px;width:auto;-webkit-appearance:none;appearance:none}
+.stp input:focus,.stp select:focus{outline:none;border-bottom:2px solid #c8363b}
+.stp .nm{width:8.5em}
+.stp input[type=number]{-moz-appearance:textfield;text-align:center}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp .yy{width:3.3em}.stp .md{width:1.8em}
+.stp .cal select{font-size:22px}
+.ltr .bd{font-size:13px;color:#8a7456;margin:0 0 4px!important}
+.stp select{font-size:22px;cursor:pointer}
+.stp .body{margin:14px 0;color:#5b4a36}
+.stp .err{font:400 22px "Nanum Pen Script",cursive;color:#c8363b;min-height:28px;margin:0}
+.seal{display:flex;justify-content:flex-end;margin-top:8px}
+.seal button{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;color:#fde9d6;font:400 24px/1 "Nanum Pen Script",cursive;
+ background:radial-gradient(circle at 35% 30%,#e0545a,#a3161b 70%);box-shadow:0 0 0 6px #b9242a,0 6px 12px #0007,inset 0 0 0 3px #f08a8a55;transform:rotate(-8deg)}
+.seal button:hover{transform:rotate(-8deg) scale(1.05)}
+.stp .ps{font-size:21px;color:#8a7456;margin:6px 0 0}
+
+/* result letter */
+.ltr{position:relative;--r:11px;background:radial-gradient(120% 100% at 50% 20%,#f7f2e7,#ebe1cc);padding:52px clamp(22px,6vw,56px) 48px;color:#3a2a1c;font:17px/1.85 "Gowun Dodum",sans-serif;word-break:keep-all;
+ -webkit-mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.ltr .date{text-align:right;color:#7a6650;font:400 22px "Nanum Pen Script",cursive;margin:0}
+.ltr .hd{font:400 26px "Nanum Pen Script",cursive;color:#23345f;margin:4px 0 0}
+.ltr .to{font:400 24px "Homemade Apple",cursive}
+.seal2{position:absolute;right:clamp(22px,6vw,52px);top:96px;width:112px;height:112px;border-radius:50%;border:3px double #c8363b;color:#c8363b;display:grid;place-content:center;text-align:center;transform:rotate(12deg);opacity:.88}
+.seal2 b{font:400 34px/1 Jua,sans-serif}
+.seal2 span{font:400 17px/1.2 "Nanum Pen Script",cursive}
+.nk{font:400 clamp(34px,6vw,46px)/1.15 "Nanum Pen Script",cursive;color:#c8363b;margin:26px 130px 10px 0}
+.pic svg{width:100%;height:auto;display:block;border-radius:10px;margin:6px 0 10px}
+.ltr h3{font:400 30px/1.2 "Nanum Pen Script",cursive;color:#23345f;margin:30px 0 6px}
+.ltr h4{font:400 24px "Nanum Pen Script",cursive;margin:0;color:#3a2a1c}
+.ltr p{margin:0 0 12px}
+.ltr p b{font-weight:700}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.pcs{display:flex;gap:clamp(10px,3vw,22px);margin-top:4px}
+.pc{text-align:center}
+.pc span{display:block;font-size:13px;color:#8a7456}
+.pc b{display:block;font:700 30px/1.15 serif}
+.pc small{display:block;font-size:13px;color:#8a7456}
+.pc.day{border-bottom:3px solid #e2b93b;padding-bottom:2px}
+.dots{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:8px 0 0!important}
+.dots span{display:inline-flex;align-items:center;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.owl2{margin-top:30px!important;font:400 25px/1.6 "Nanum Pen Script",cursive;color:#3a2a1c}
+.sign2{text-align:right;font:400 24px "Nanum Pen Script",cursive;color:#23345f}
+.ltr .ps{font-size:13px;color:#8a7456;margin-top:18px}
+@media(max-width:600px){.twin{grid-template-columns:minmax(0,1fr)}.seal2{width:92px;height:92px;top:88px}.seal2 b{font-size:28px}.nk{margin-right:100px}}
+.ltr-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.pen{all:unset;cursor:pointer;font:400 24px "Nanum Pen Script",cursive;color:#23345f;border-bottom:1.5px solid #23345f88;padding:4px 2px;min-height:44px;display:inline-flex;align-items:flex-end}
+.pen:focus-visible,.wax:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wax{width:100px;height:100px;flex:none;border-radius:50%;border:0;cursor:pointer;color:#fde9d6;font:400 24px/1.05 "Nanum Pen Script",cursive;background:radial-gradient(circle at 35% 30%,#e0545a,#a3161b 70%);box-shadow:0 0 0 6px #b9242a,0 6px 12px #0007,inset 0 0 0 3px #f08a8a55;transform:rotate(-8deg)}
+.wax:hover{transform:rotate(-8deg) scale(1.05)}
+/* scene */
+.scene{background:linear-gradient(#18275e,#0f1a40);border-radius:16px;padding:14px 14px 6px;text-align:center;margin-bottom:16px;border:1px solid var(--line)}
+.scene .tier{display:inline-block;font:400 20px Jua,sans-serif;color:var(--pi);background:var(--gold);padding:4px 16px;border-radius:99px}
+.scene h2{font:400 clamp(24px,4vw,32px)/1.15 Jua,sans-serif;margin:10px 0 0;color:#fff}
+.scene p{margin:4px 0 0;color:var(--soft)}
+.scene svg{width:100%;height:auto;max-height:300px;display:block;margin:4px auto 0}
+/* pillars */
+.sj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sjp{background:#fffaf0;border:1px solid #e3d2ad;border-radius:12px;padding:12px}
+.sjp h3{margin:0;font:400 18px Jua,sans-serif;color:var(--pi)}
+.sjp .dm{font-size:14px;color:#6e5a44;margin:2px 0 10px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.pl span{display:block;font-size:12px;color:#8a7456}
+.pl b{display:block;font:700 22px/1 serif;color:#fff;border-radius:8px;padding:7px 0 5px;margin-top:4px}
+.pl b small{display:block;font:12px "Gowun Dodum",sans-serif;opacity:.9;margin-top:3px}
+.pl.day b{box-shadow:0 0 0 3px var(--gold)}
+.bars{margin-top:10px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:2em minmax(0,1fr) 1.4em;align-items:center;gap:6px;font-size:13px}
+.bar i{display:block;height:9px;border-radius:9px}
+.bar em{font-style:normal;text-align:right}
+.reading{margin-top:14px;display:grid;gap:10px}
+.reading p{margin:0;padding:10px 14px;background:#fff3d6;border-radius:10px;font-size:15px}
+.reading p b{color:var(--red)}
+dl{margin:14px 0 0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+dl div{background:#fffaf0;border:1px solid #e3d2ad;border-radius:10px;padding:10px 12px}
+dt{font-size:13px;color:#8a7456}
+dd{margin:2px 0 0;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions .go{margin:0;flex:1 1 200px}
+/* post box */
+.wall{border-radius:16px;padding:28px 14px 32px;background:
+ linear-gradient(90deg,#d8c9bf 2px,transparent 2px) 0 0/58px 100%,
+ linear-gradient(#d8c9bf 2px,transparent 2px) 0 0/100% 116px,
+ linear-gradient(#a3161b,#8d1217);display:grid;justify-items:center;margin-bottom:16px}
+.box{width:min(100%,400px);background:#c8262b;border-radius:22px 22px 10px 10px;padding:18px 18px 14px;box-shadow:inset 0 3px 0 #e4474b,inset 0 -6px 0 #94181c,0 18px 30px #0007;position:relative}
+.box .brand{text-align:center;font:400 22px Jua,sans-serif;color:#ffd9d3;letter-spacing:.06em;text-shadow:0 1px 0 #8e1418}
+.door{margin-top:10px;background:#b71f24;border-radius:10px;padding:0 16px 18px;box-shadow:inset 0 0 0 3px #a01a1f,inset 0 6px 12px #0004}
+.slot{height:16px;background:#2a0d0e;border-radius:0 0 8px 8px;margin:0 -6px;box-shadow:inset 0 4px 6px #000}
+.clip{overflow:hidden;margin:0 6px}
+.receipt{background:#fbf8f1;color:#2b2118;font:13px/1.6 "Nanum Gothic Coding",monospace;padding:14px 14px 20px;position:relative;
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at 50% 100%,#000 90deg,#0000 0) bottom/14px 8px repeat-x;
+ mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at 50% 100%,#000 90deg,#0000 0) bottom/14px 8px repeat-x}
+.receipt.print{animation:print 2.6s cubic-bezier(.3,.1,.3,1) both}
+@keyframes print{0%{transform:translateY(-100%)}30%{transform:translateY(-72%)}36%{transform:translateY(-70%)}62%{transform:translateY(-36%)}68%{transform:translateY(-34%)}100%{transform:translateY(0)}}
+.receipt svg{display:block;width:100%;height:auto;background:#152355;border-radius:6px;margin-bottom:8px}
+.r-c{text-align:center}
+.r-big{font-size:20px;font-weight:700;letter-spacing:.04em}
+.r-hr{border-top:1.5px dashed #9a8a74;margin:8px 0}
+.r-row{display:flex;justify-content:space-between;gap:10px}
+.r-row span:last-child{text-align:right;overflow-wrap:anywhere}
+.r-p{margin:2px 0}
+.bar-code{height:42px;margin:10px 0 4px;background:repeating-linear-gradient(90deg,#2b2118 0 2px,transparent 2px 4px,#2b2118 4px 5px,transparent 5px 8px,#2b2118 8px 11px,transparent 11px 12px)}
+.box .foot{text-align:center;margin-top:10px;font-size:12.5px;color:#ffc8c0;text-shadow:0 1px 0 #8e1418}
+.share{display:flex;flex-wrap:wrap;gap:8px;width:min(100%,400px);margin-top:18px}
+.share a{flex:1 1 140px;min-height:50px;border-radius:12px;font:400 18px Jua,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.share button{flex:1 1 140px;min-height:50px;border:0;border-radius:12px;font:400 18px Jua,sans-serif;cursor:pointer}
+.share .s1{background:var(--gold);color:var(--pi)}
+.share .s2{background:#fff;color:var(--red)}
+.share .s3{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+.shr{width:min(100%,400px);margin-top:14px;text-align:center;color:#fff}
+.shr[hidden]{display:none}
+.shr p{margin:0 0 10px;font:400 22px "Nanum Pen Script",cursive}
+.sns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sns a,.sns button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:99px;color:#fff;text-decoration:none;font:15px "Gowun Dodum",sans-serif;border:0;cursor:pointer}
+.sns button{background:#fff;color:var(--red)}
+.shr .x{all:unset;cursor:pointer;margin-top:10px;font-size:14px;color:#ffd9d3;text-decoration:underline;padding:8px}
+.msg{width:min(100%,400px);text-align:center;color:#fff;font-size:14px;min-height:20px;margin-top:8px}
+.shot{width:min(100%,400px);margin-top:12px;display:none;text-align:center;color:#fff;font-size:14px}
+.shot img{width:100%;border-radius:8px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.receipt.print{animation:none}}
+@media(max-width:600px){.stp{font-size:24px;padding:46px 26px 40px}.stp .nm{width:6.5em}.stp input,.stp select{font-size:24px}.stp select{font-size:20px}.two,.sj{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="shelf" id="shelf" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="sign"><b>CHRISTMAS POSTAL SERVICE</b><span>12시, 크리스마스 우체국 · 사주 궁합 창구</span></div>
+  <div id="view" aria-live="polite"></div>
+</div>
+
+<script>
+/* korean-lunar-calendar 0.3.6 · MIT License · (c) Jinil Lee · https://github.com/usingsky/korean_lunar_calendar_js */
+var KoreanLunarCalendar=function(){"use strict";var a={KOREAN_LUNAR_MIN_VALUE:10000101,KOREAN_LUNAR_MAX_VALUE:20501118,KOREAN_SOLAR_MIN_VALUE:10000213,KOREAN_SOLAR_MAX_VALUE:20501231,KOREAN_LUNAR_BASE_YEAR:1e3,SOLAR_LUNAR_DAY_DIFF:43,LUNAR_SMALL_MONTH_DAY:29,LUNAR_BIG_MONTH_DAY:30,SOLAR_SMALL_YEAR_DAY:365,SOLAR_BIG_YEAR_DAY:366,SOLAR_DAYS:[31,28,31,30,31,30,31,31,30,31,30,31,29],KOREAN_CHEONGAN:[44049,51012,48337,51221,47924,44592,44221,49888,51076,44228].map((function(a){return String.fromCharCode(a)})),KOREAN_GANJI:[51088,52629,51064,47896,51652,49324,50724,48120,49888,50976,49696,54644].map((function(a){return String.fromCharCode(a)})),KOREAN_GAPJA_UNIT:[45380,50900,51068].map((function(a){return String.fromCharCode(a)})),CHINESE_CHEONGAN:[30002,20057,19993,19969,25098,24049,24218,36763,22764,30328].map((function(a){return String.fromCharCode(a)})),CHINESE_GANJI:[23376,19985,23493,21359,36784,24051,21320,26410,30003,37193,25100,20133].map((function(a){return String.fromCharCode(a)})),CHINESE_GAPJA_UNIT:[24180,26376,26085].map((function(a){return String.fromCharCode(a)})),INTERCALATION_STR:[50980,38287].map((function(a){return String.fromCharCode(a)})),KOREAN_LUNAR_DATA:[2194016855,2197734699,2193886506,2194017621,3271595437,2193884522,2194016621,2197837021,3267626157,2193885773,2197827149,2193885990,3271600982,2194016981,2193883994,2197842298,3267758427,2193884315,2197834395,2193885771,3271674533,2193884842,2194016981,2197852893,3267625653,2194016599,2197705902,2194017431,3267626571,2197759306,2194017705,2197857974,3267757677,2193883758,2197907758,2193885486,3267628182,2197835157,2193886538,2197867881,3267627864,2194148715,2197918315,2193883741,3267627307,2197838507,2193885845,2193886026,3271696043,2193883861,2197927258,2194015419,3267625563,2197845303,2193884459,2193884821,3271571285,2193884842,2198063797,2193883765,3267626166,2197850718,2193885782,2193886502,3271581350,2194017621,2193884586,2197822826,3267758445,2197861551,2193884317,2193885773,3271589165,2193885862,2194017109,2197833173,3267625818,2194016605,2197885299,2193884251,3271596623,2193884747,2193885861,2197842793,3267757749,2193883866,2197826230,2194016567,3271476375,2194017431,2193884747,2197718698,3267759525,2193884596,2198030957,2193883822,3267628641,2197826862,2193886358,2197855565,2193886538,2194017637,2197906837,2194015581,3267625581,2197826141,2193885483,2197858967,3267627669,2193886026,2197850970,2194016981,3267757403,2197832375,2193884247,2193884459,3271564587,2193884821,2197853997,2193884586,3267758773,2197837037,2193884342,2194016855,3271504974,2193886502,2197929618,2194017621,3267626410,2197850554,2194016621,2193884334,3271576221,2193885773,2193886501,2197827365,3267627860,2198056297,2193883866,2194016605,3271648411,2193884315,2193885771,2197834571,3267626661,2197863251,2193884852,2194016950,3271657814,2194016663,2193884311,2197833367,3267626315,2197735077,2194017701,2193884588,3271797429,2193883758,2193885486,2197843118,3267628182,2193886538,2197827402,2194017621,3271603563,2194015579,2193883741,2197846333,3267627303,2193885845,2197904661,2193886026,3267758933,2197885653,2194015451,2197721694,3267758679,2193884459,2197842603,2193884821,3267626666,2197830570,2194016949,2197861559,3267626158,2194016855,2197714222,2193886502,3267759763,2197837525,2193884586,2194016693,3271566701,2193884334,2197924429,2193885773,3267628326,2197843301,2193886034,2194017642,3271567066,2194016605,2197931165,2193884315,3267627595,2197850795,2193884837,2193886036,3271576500,2194016950,2194016603,2197824823,3267626135,2197853775,2193884491,2193884837,3271653061,2193884588,2194016950,2197895278,3267627310,2197867671,2193886358,2193886538,3271593386,2194017109,2193884522,2197969627,3267625565,2193885486,2197826859,2193885845,3271597389,2193885994,2194017109,2197845365,3267626202,2194016859,2197833047,2193884459,3271674515,2193884819,2193884842,2197850842,3267758821,2193884342,2197834414,2194016855,3267626279,2197759270,2194017875,2197857995,3267626410,2194015661,2197906605,2193884334,3267627598,2197835085,2193886502,2197863763,3267627858,2194017130,2197919082,2194015575,3267626141,2197903899,2193885771,2193885861,3271564965,2193886034,2197863258,2194016950,3267758427,2197841079,2193884311,2193884747,3271571275,2193884837,2197862067,2193884588,3267758774,2197914285,2193884318,2193885773,3271581003,2193885989,2193886034,2197892690,3267758938,2197858654,2194016603,2193884315,3271584343,2193885771,2193885861,2197834661,3267626708,2197867222,2194016950,2194016567,2197849247,2193884311,2193884747,2197706442,3267759525,2193884586,2197822828,2194016878,3271604527,2193885486,2193886358,2197847381,3267628362,2194017621,2197894485,2193884522,3267758701,2197822045,2193885483,2197850715,3267627669,2193885994,2197904170,2194016981,3267626202,2197822650,2194016855,2197853487,3267626279,2193884819,2197845683,2193884842,3267758773,2197828981,2193884342,2197867111,3267627566,2193886486,2197851798,2193886538,3267759530,2197837290,2194015597,2193884334,3271632989,2193885741,2197859607,2193885861,3267627858,2197847412,2194016986,2194015581,3271570747,2193884251,2193885739,2197887531,3267627685,2197855061,2193884850,2194016982,3271644470,2194016567,2193884247,2197830231,3267626283,2197727910,2194017685,2193884586,3271654060,2194016878,2193884462,2197830830,3267627606,2197863723,2193886506,2194017621,3271595437,2193884522,2194016877,2197837149,3267626283,2193885837,2197827157,2193885994,3271600982,2194016981,2193884378,2197842554,3267758679,2193884443,2197899799,2193884755,3271673513,2193884586,2194016949,2197852861,3267625654,2194016823,2197706030,2193886486,2194017867,2197698386,2194017706,2197927348,3267757421,2193883822,2197846589,2193885741,3267628309,2197835157,2193886034,2197867369,3267758810,2194015581,2197918299,2193884251,3267627563,2197838507,2193885845,2193886034,3271564970,2194016950,2197865819,2194015415,3267626071,2197845303,2193884459,2193884821,3271640725,2193884586,2197867189,2194016878,3267626158,2197850718,2193885782,2193886506,3271585450,2194017621,2193884522,2197891418,3267758429,2197861551,2193884315,2193885773,3271589165,2193885994,2194017109,2197833173,3267625690,2194016603,2197885271,2193884315,3271596623,2193884747,2193884841,2197842666,3267757749,2193883830,2197826222,2194016567,3271537814,2193886358,2194017867,2197714610,3267759530,2194015661,2197828461,2193883758,3267627310,2197826861,2193886357,2197855565,3267627850,2194017129,2197906778,2194015579,3267625565,2197826139,2193885483,2197858967,3267626645,2193885002,2197850970,2194016950,3267757371,2197832375,2193883735,2193884459,3271564587,2193884821,2197853869,2193884586,3267758773,2197837037,2193884334,2194016855,3271504974,2193886506,2197929364,2194017109,2193884522,2197846394,2194016605,2193884334,3271576219,2193885773,2193886501,2197887658,3267758933,2197853549,2193883866,2194016603,3271578807,2193884311,2193885771,2197834571,3267626665,2197867221,2194015669,2193883830,3271592286,2194016559,2193884311,2197702294,3267628362,2197868197,2194017641,2194015597,3271664309,2193883758,2193885486,2197843117,3267628181,2193886538,2197827402,2194017113,3271607661,2194015579,2193883741,2197846331,3267627307,2193885845,2197904149,2193884874,3267758805,2197885622,2194015419,2197852767,3267625559,2193884459,2197711530,2194017941,3267626666,2197830570,2194016949,2197861559,3267626158,2194016855,2197714221,2193886502,3267759509,2197837269,2193884522,2194016621,3271566685,2193884334,2197858895,2193885773,3267628325,2197843305,2194017109,2193883994,3271568058,2194016603,2197931163,2193884311,3267627595,2197850923,2193884837,2193884884,3271772853,2193883830,2194016567,2197824815,3267626135,2197722702,2193886538,2194017957,3271648937,2194015597,2193883830,2197895262,3267627310,2197863575,2193885845,2193886538,3271593386,2194017101,2194015595,2197832411,3267625565,2193885485,2197826859,2193885845,3271596877,2193884842,2194016981,2197841269,3267757243,2193883739,2197894231,2193884459,3271539348,2194017941,2193884842,2197850842,3267758517,2193884342,2197834414,2194016847,3267495206,2197892390,2194017621,2197923241,3267626346,2194016621,2197906589,2193884318,3267627597,2197835085,2193886501,2197863763,3267627860,2194017114,2197915994,2194016603,3267626139,2197834391,2193885771,2193885861,3271564965,2193884884,2197994203,2193883830,3267758391,2197841071,2193884311,2193884747,3271440202,2194017701,2197862069,2194015597,3267625646,2197846334,2193885486,2193886358,3271646485,2193886538,2194017701,2197894485,3267626346,2197846650,2194016861,2193885485,3271584427,2193885845,2193886026,2197834666,3267758805,2193884506,2197891258,2194016859,3271587127,2193884459,2193884819,2197903125,3267626666,2194016981,2197829045,2193884342,3271592542,2193885774,2193886502,2197843622,3267628370,2194017706,2197898858,2194015597,3267626158,2197830301,2193885773,2197847339,3267627813,2193886546,2197904724,2194017114,3267757405,2197828955,2193884315,2197845591,2193885771,2193885861,2197842789,2193884882,3267758810,2197833142,2194016567,2193884311,3271571095,2193884749,2197714602,2194017701,3267626410,2197838572,2194016942,2193885486,3271572782,2193886358,2197916997,2193886538,3267759445,2197906837,2193884522,2194016877,3271574877,2193884461,2193885845,2197896341,3267627850,2197912394,2194016981,2193884506,3271645754,2194016859,2193884459,2197899799,3267626643,2197853867,2193884842,2194016949,3271582965,2193884342,2194016855,2197701934,3267628310,2194017939,2197698386,2194017706,3271652778,2194015597,2193884334,2197903901,3267627565,2193886485,2197835173,2193886034,3271597418,2194016986,2194015581,2197906075,3267626075,2193885739,2197838635,2193885845,3267627858,2197891762,2194016982,2197910870,3267757367,2193884247,2197837399,2193884459,3267626645,2197829525,2193884586,2197858998,3267758701,2193884334,2197842542,2193885782,3267628330,2197839530,2194017621,2193884586,3271572330,2194016877,2197845181,2193884331,3267627661,2197839189,2193885994,2194017109,3271574997,2193884378,2194016605,2197824855,3267626139,2197842583,2193884747,2193884841,2197834666,2194015925,2193883834,2197826230,3267758391,2197710126,2193886486,2194017867,3271448274,2194017705,2194015669,2197828461,3267625646,2193885742,2197827117,2193886357,3271585109,2193886034,2194017129,2197833178,3267757405,2193883741,2197830235,2193885739,3271654027,2193885845,2193886026,2197904170,3267758805,2194015579,2197832375,2193883735,3271595311,2193884459,2193884821,2197841621,3267626410,2194016949,2197833069,2193884334,3267758679,2197763158,2193886506,2197913226,3267759445,2193884586,2197838554,2194016605,3267626158,2197834411,2193885773,2197851435,3267627817,2194017109,2197845365,2193883866,3267758429,2197837015,2193884315,2193885771,3271637579,2193884841,2197850841,2194015925,3267625654,2197903670,2194016567,2193884311,3271444118,2193886794,2197860006,2194017705,3267757485,2197906093,2193883822,2193885486,3271580845,2193886357,2193886538,2197896522,3267758953,2197845370,2194015579,2193883741,3271579995,2193885483,2193885845,2197835157,3267627850,2194017109,2197825237,2194015579,3271582327,2193883735,2193884459,2197707434,3267759765,2193884842,2197830570,2194016949,2197849277,2193884334,2194016855,2197706061,3267628326,2194017685,2197898837,2193884522,3267758509,2197824861,2193884334,2197842523,3267627597,2193886501,2197839273,2194017109,3267626346,2197826266,2194016605,2197845179,3267626139,2193885771,2197838667,2193884841,3267627732,2197965749,2193883830,2194016603,3271566647,2193884311,2197710422,2193886794,3267759781,2197903017,2194015669,2193883830,3271637166,2193885486,2197912717,2193886357,3267628362,2197908874,2194017129,2194015597,3271639643,2193883741,2193885485,2197826859,3267627669,2197847381,2193886026,2194017109,3271644501,2194015451,2193883739,2197895255,3267626283,2197850779,2193884821,2193884842,3271584490,2194016949,2193884342,2197834414,3267758679,2193884455,2197698342,2194017685,3271587509,2193884522,2194016685,2197837021,3267626158,2193885774,2197835085,2193886501,3271593305,2193886036,2194017642,2197907802,3267758427,2193884315,2197834395,2193885771,3271600935,2193884837,2193884884,2197973877,3267625654,2194016603,2197836983,2193884311,3267626571,2197698378,2194017957,2197849817,3267757485,2193883830,2197838190,2193885486,3267628182,2197835413,2193886538,2194017701,3271567189,2193884524,2197977787,2193883741,3267627309,2197839019,2193885845,2193886026,3271637834,2194017109,2197853533,2193884346,3267758683,2197837143,2193884459,2193885845,3271576469,2193884842,2194016981,2197825205,3267626166,2197842542,2194016855,2193884455,3271448230,2194017683,2193884586,2197830506,3267758445,2197861551,2193884334,2193885773,3271650573,2193886501,2193886546,2197839316,3267758954,2194016621,2197824859,2193884315,3271588439,2193885771,2193885989,2197904165,3267626708,2194016986,2197895350]};return function(){function t(){this.solarCalendar={year:0,month:0,day:0},this.lunarCalendar={year:0,month:0,day:0,intercalation:!1},this.gapjaYearInx=[0,0,0],this.gapjaMonthInx=[0,0,1],this.gapjaDayInx=[0,0,2]}return t.prototype.getLunarData=function(t){return a.KOREAN_LUNAR_DATA[t-a.KOREAN_LUNAR_BASE_YEAR]},t.prototype.getLunarIntercalationMonth=function(a){return a>>12&15},t.prototype.getLunarDays=function(a){return this.getLunarData(a)>>17&511},t.prototype.getLunarDays2=function(t,r,n){var e=this.getLunarData(t);return n&&this.getLunarIntercalationMonth(e)==r?(e>>16&1)>0?a.LUNAR_BIG_MONTH_DAY:a.LUNAR_SMALL_MONTH_DAY:(e>>12-r&1)>0?a.LUNAR_BIG_MONTH_DAY:a.LUNAR_SMALL_MONTH_DAY},t.prototype.getLunarDaysBeforeBaseYear=function(t){for(var r=0,n=a.KOREAN_LUNAR_BASE_YEAR;n<t+1;n++)r+=this.getLunarDays(n);return r},t.prototype.getLunarDaysBeforeBaseMonth=function(t,r,n){var e=0;if(t>=a.KOREAN_LUNAR_BASE_YEAR&&r>0){for(var o=1;o<r+1;o++)e+=this.getLunarDays2(t,o,!1);if(n){var A=this.getLunarIntercalationMonth(this.getLunarData(t));A>0&&A<r+1&&(e+=this.getLunarDays2(t,A,!0))}}return e},t.prototype.getLunarAbsDays=function(a,t,r,n){var e=0;return e=this.getLunarDaysBeforeBaseYear(a-1)+this.getLunarDaysBeforeBaseMonth(a,t-1,!0)+r,n&&this.getLunarIntercalationMonth(this.getLunarData(a))==t&&(e+=this.getLunarDays2(a,t,!1)),e},t.prototype.isSolarIntercalationYear=function(a){return(a>>30&1)>0},t.prototype.getSolarDays=function(t){var r=this.getLunarData(t);return this.isSolarIntercalationYear(r)?a.SOLAR_BIG_YEAR_DAY:a.SOLAR_SMALL_YEAR_DAY},t.prototype.getSolarDays2=function(t,r){var n=this.getLunarData(t);return 2==r&&this.isSolarIntercalationYear(n)?a.SOLAR_DAYS[12]:a.SOLAR_DAYS[r-1]},t.prototype.getSolarDayBeforeBaseYear=function(t){for(var r=0,n=a.KOREAN_LUNAR_BASE_YEAR;n<t+1;n++)r+=this.getSolarDays(n);return r},t.prototype.getSolarDaysBeforeBaseMonth=function(a,t){for(var r=0,n=1;n<t+1;n++)r+=this.getSolarDays2(a,n);return r},t.prototype.getSolarAbsDays=function(t,r,n){var e=0;return e=this.getSolarDayBeforeBaseYear(t-1)+this.getSolarDaysBeforeBaseMonth(t,r-1)+n,e-=a.SOLAR_LUNAR_DAY_DIFF},t.prototype.setSolarDateByLunarDate=function(a,t,r,n){var e,o=this.getLunarAbsDays(a,t,r,n),A=0,i=0;e=o<this.getSolarAbsDays(a+1,1,1)?a:a+1;for(var s=12;s>0;s--){var h=this.getSolarAbsDays(e,s,1);if(o>=h){A=s,i=o-h+1;break}}this.solarCalendar={year:e,month:A,day:i}},t.prototype.setLunarDateBySolarDate=function(a,t,r){var n,e=this.getSolarAbsDays(a,t,r),o=0,A=0,i=!1;n=e>=this.getLunarAbsDays(a,1,1,!1)?a:a-1;for(var s=12;s>0;s--){if(e>=this.getLunarAbsDays(n,s,1,!1)){o=s,this.getLunarIntercalationMonth(this.getLunarData(n))==s&&(i=e>=this.getLunarAbsDays(n,s,1,!0)),A=e-this.getLunarAbsDays(n,o,1,i)+1;break}}this.lunarCalendar={year:n,month:o,day:A,intercalation:i}},t.prototype.checkValidDate=function(t,r,n,e,o){var A=!1,i=1e4*n+100*e+o;if((t?a.KOREAN_LUNAR_MIN_VALUE:a.KOREAN_SOLAR_MIN_VALUE)<=i&&(t?a.KOREAN_LUNAR_MAX_VALUE:a.KOREAN_SOLAR_MAX_VALUE)>=i&&e>0&&e<13&&o>0){var s=t?this.getLunarDays2(n,e,r):this.getSolarDays2(n,e);if(!t&&1582==n&&10==e){if(o>4&&o<15)return!1;s+=10}o<=s&&(A=!0)}return A},t.prototype.setLunarDate=function(a,t,r,n){var e=!1;return this.checkValidDate(!0,n,a,t,r)&&(this.lunarCalendar={year:a,month:t,day:r,intercalation:n&&this.getLunarIntercalationMonth(this.getLunarData(a))==t},this.setSolarDateByLunarDate(a,t,r,n),e=!0),e},t.prototype.setSolarDate=function(a,t,r){var n=!1;return this.checkValidDate(!1,!1,a,t,r)&&(this.solarCalendar={year:a,month:t,day:r},this.setLunarDateBySolarDate(a,t,r),n=!0),n},t.prototype.setGapJa=function(){var t=this.getLunarAbsDays(this.lunarCalendar.year,this.lunarCalendar.month,this.lunarCalendar.day,!!this.lunarCalendar.intercalation);if(t>0){this.gapjaYearInx[0]=(this.lunarCalendar.year+6-a.KOREAN_LUNAR_BASE_YEAR)%a.KOREAN_CHEONGAN.length,this.gapjaYearInx[1]=(this.lunarCalendar.year+0-a.KOREAN_LUNAR_BASE_YEAR)%a.KOREAN_GANJI.length;var r=this.lunarCalendar.month;r+=12*(this.lunarCalendar.year-a.KOREAN_LUNAR_BASE_YEAR),this.gapjaMonthInx[0]=(r+3)%a.KOREAN_CHEONGAN.length,this.gapjaMonthInx[1]=(r+1)%a.KOREAN_GANJI.length,this.gapjaDayInx[0]=(t+4)%a.KOREAN_CHEONGAN.length,this.gapjaDayInx[1]=(t+2)%a.KOREAN_GANJI.length}},t.prototype.getGapJaIndex=function(){return this.setGapJa(),{cheongan:{year:this.gapjaYearInx[0],month:this.gapjaMonthInx[0],day:this.gapjaDayInx[0]},ganji:{year:this.gapjaYearInx[1],month:this.gapjaMonthInx[1],day:this.gapjaDayInx[1]}}},t.prototype.getGapja=function(t){var r=this.getGapJaIndex(),n=t?a.CHINESE_CHEONGAN:a.KOREAN_CHEONGAN,e=t?a.CHINESE_GANJI:a.KOREAN_GANJI,o=t?a.CHINESE_GAPJA_UNIT:a.KOREAN_GAPJA_UNIT,A=t?"".concat(a.INTERCALATION_STR[1]).concat(a.CHINESE_GAPJA_UNIT[1]):"".concat(a.INTERCALATION_STR[0]).concat(a.KOREAN_GAPJA_UNIT[1]);return{year:"".concat(n[r.cheongan.year]).concat(e[r.ganji.year]).concat(o[this.gapjaYearInx[2]]),month:"".concat(n[r.cheongan.month]).concat(e[r.ganji.month]).concat(o[this.gapjaMonthInx[2]]),day:"".concat(n[r.cheongan.day]).concat(e[r.ganji.day]).concat(o[this.gapjaDayInx[2]]),intercalation:this.lunarCalendar.intercalation?A:""}},t.prototype.getKoreanGapja=function(){return this.getGapja()},t.prototype.getChineseGapja=function(){return this.getGapja(!0)},t.prototype.getLunarCalendar=function(){return this.lunarCalendar},t.prototype.getSolarCalendar=function(){return this.solarCalendar},t}()}();
+
+</script>
+<script>
+{
+const STEM_H='甲乙丙丁戊己庚辛壬癸',STEM_K='갑을병정무기경신임계';
+const BR_H='子丑寅卯辰巳午未申酉戌亥',BR_K='자축인묘진사오미신유술해';
+const BR_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const ZOD=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const EL=[
+ {k:'목',h:'木',c:'#3f9a5c',sym:'트리',who:'한결같이 곁을 지켜 주는 사람',act:'함께 트리를 꾸미며 소원 적기',gift:'작은 화분이나 숲 향 향초'},
+ {k:'화',h:'火',c:'#d9473f',sym:'촛불',who:'분위기를 따뜻하게 밝히는 사람',act:'촛불 켜고 케이크 나눠 먹기',gift:'예쁜 캔들이나 무드등'},
+ {k:'토',h:'土',c:'#b9813f',sym:'진저쿠키',who:'언제든 기댈 수 있는 든든한 사람',act:'같이 쿠키 굽고 진저브레드 집 만들기',gift:'포근한 담요나 쿠션'},
+ {k:'금',h:'金',c:'#c9a12e',sym:'종',who:'맑고 분명하게 마음을 전하는 사람',act:'크리스마스 마켓에서 오르골 구경하기',gift:'반짝이는 액세서리나 오르골'},
+ {k:'수',h:'水',c:'#3b6fd1',sym:'눈사람',who:'조용히 깊게 마음을 쓰는 사람',act:'첫눈 맞으며 밤 산책하기',gift:'손편지와 따뜻한 차 세트'}
+];
+const TIMES=['자시 (23:30~01:29)','축시 (01:30~03:29)','인시 (03:30~05:29)','묘시 (05:30~07:29)','진시 (07:30~09:29)','사시 (09:30~11:29)','오시 (11:30~13:29)','미시 (13:30~15:29)','신시 (15:30~17:29)','유시 (17:30~19:29)','술시 (19:30~21:29)','해시 (21:30~23:29)'];
+const SAMHAP=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]],YUKHAP=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+const REL={family:'가족',friend:'친구',love:'연인',work:'동료',etc:'기타'};
+const TERMS=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jong=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0};
+const josa=(w,a,b)=>w+(jong(w)?a:b);
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.codePointAt(0))%99991;return h};
+const view=$('view');
+let st={step:0,a:{name:'',cal:'solar',y:'',m:'',d:'',date:'',time:''},b:{name:'',cal:'solar',y:'',m:'',d:'',date:'',time:''},rel:'friend'};
+let R=null;
+
+const buildShelf=()=>{const sh=$('shelf');const W=innerWidth,c=W<600?4:W<1000?6:8,cw=W/c,h=Math.round(cw*1.05),rows=Math.ceil(innerHeight/h)+1;sh.style.setProperty('--c',c);sh.style.setProperty('--h',h+'px');
+  let html='';for(let i=0;i<c*rows;i++){const k=(i*7+3)%11;let it='';
+    if(k<3)it=`<i class="it lt" style="left:${18+k*6}%;transform:rotate(${-12+k*5}deg)"></i><i class="it lt" style="left:${40+k*4}%;transform:rotate(${8-k*3}deg)"><i class="it st"></i></i>`;
+    else if(k<5)it='<i class="it pk"></i>';
+    else if(k===6)it='<i class="it lt" style="left:30%;transform:rotate(-20deg);width:40%;height:44%"></i>';
+    html+=`<div class="cell">${it}<span class="plate"></span></div>`}
+  sh.innerHTML=html};
+buildShelf();let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(buildShelf,200)});
+
+/* 사주 계산 (절기는 평균 날짜로 근사) */
+const saju=(date,time)=>{
+  const [y,m,d]=date.split('-').map(Number);
+  const sy=(m<2||(m===2&&d<4))?y-1:y;
+  const yi=((sy-4)%60+60)%60;
+  const year={s:yi%10,b:yi%12};
+  let mb=0;for(const [tm,td,b] of TERMS){if(m>tm||(m===tm&&d>=td))mb=b}
+  if(m===1&&d<6)mb=0;
+  const k=(mb-2+12)%12;
+  const month={s:((year.s%5)*2+2+k)%10,b:mb};
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5);
+  const gi=((10+days)%60+60)%60;
+  const day={s:gi%10,b:gi%12};
+  const hour=time===''?null:{s:((day.s%5)*2+(+time))%10,b:+time};
+  const cnt=[0,0,0,0,0];
+  [year,month,day,hour].forEach(p=>{if(p){cnt[Math.floor(p.s/2)]++;cnt[BR_EL[p.b]]++}});
+  return {year,month,day,hour,cnt,el:Math.floor(day.s/2),zod:year.b};
+};
+
+/* 캐릭터 */
+const O='stroke="#3a2a1c" stroke-width="2.5" stroke-linejoin="round"';
+const face=(fx,fy,dx,mood)=>{
+  let e,m;
+  if(mood==='love'){e=`<path d="M${fx-14+dx} ${fy} q4 -6 8 0 M${fx+6+dx} ${fy} q4 -6 8 0" fill="none" stroke="#2a1d12" stroke-width="2.6" stroke-linecap="round"/>`;m=`<path d="M${fx-6+dx} ${fy+7} q6 7 12 0" fill="#e06666" stroke="#2a1d12" stroke-width="2"/>`}
+  else if(mood==='pout'){e=`<path d="M${fx-14+dx} ${fy-3} l8 3 M${fx+14+dx} ${fy-3} l-8 3" stroke="#2a1d12" stroke-width="2.6" stroke-linecap="round"/>`;m=`<path d="M${fx-5+dx} ${fy+10} q5 -5 10 0" fill="none" stroke="#2a1d12" stroke-width="2.4" stroke-linecap="round"/>`}
+  else{e=`<circle cx="${fx-10+dx}" cy="${fy-2}" r="3.8" fill="#2a1d12"/><circle cx="${fx+10+dx}" cy="${fy-2}" r="3.8" fill="#2a1d12"/><circle cx="${fx-9+dx}" cy="${fy-3.5}" r="1.2" fill="#fff"/><circle cx="${fx+11+dx}" cy="${fy-3.5}" r="1.2" fill="#fff"/>`;m=`<path d="M${fx-6+dx} ${fy+6} q6 7 12 0" fill="none" stroke="#2a1d12" stroke-width="2.4" stroke-linecap="round"/>`}
+  return e+m+`<ellipse cx="${fx-18+dx}" cy="${fy+6}" rx="5" ry="3" fill="#f29bbf" opacity=".85"/><ellipse cx="${fx+18+dx}" cy="${fy+6}" rx="5" ry="3" fill="#f29bbf" opacity=".85"/>`;
+};
+const chara=(t,cx,b,dx,mood)=>{
+  let s='',fy,sh;
+  if(t===0){fy=b-46;sh=b-48;
+    s=`<rect x="${cx-9}" y="${b-22}" width="18" height="22" rx="3" fill="#8a5a36" ${O}/>
+    <polygon points="${cx},${b-94} ${cx-52},${b-20} ${cx+52},${b-20}" fill="#3f9a5c" ${O}/>
+    <polygon points="${cx},${b-124} ${cx-40},${b-68} ${cx+40},${b-68}" fill="#4caf6a" ${O}/>
+    <polygon points="${cx},${b-148} ${cx-28},${b-104} ${cx+28},${b-104}" fill="#5cc07a" ${O}/>
+    <path d="M${cx} ${b-162} l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#f2c14e" ${O}/>
+    <circle cx="${cx-16}" cy="${b-80}" r="4" fill="#e5484d"/><circle cx="${cx+14}" cy="${b-112}" r="4" fill="#f2c14e"/><circle cx="${cx+22}" cy="${b-78}" r="4" fill="#7fb2ff"/>`}
+  else if(t===1){fy=b-70;sh=b-56;
+    s=`<rect x="${cx-30}" y="${b-112}" width="60" height="112" rx="14" fill="#fff3dc" ${O}/>
+    <path d="M${cx-30} ${b-30} l60 -26 M${cx-30} ${b-6} l58 -26" stroke="#e5484d" stroke-width="7" opacity=".7"/>
+    <path d="M${cx-18} ${b-112} v12 a5 5 0 0 0 10 0 v-12" fill="#fff3dc" ${O}/>
+    <line x1="${cx}" y1="${b-112}" x2="${cx}" y2="${b-122}" stroke="#3a2a1c" stroke-width="2.5"/>
+    <path d="M${cx} ${b-152} C${cx+16} ${b-132} ${cx+12} ${b-120} ${cx} ${b-120} C${cx-12} ${b-120} ${cx-16} ${b-132} ${cx} ${b-152}Z" fill="#ff9f2e" ${O}/>
+    <path d="M${cx} ${b-138} C${cx+7} ${b-128} ${cx+5} ${b-123} ${cx} ${b-123} C${cx-5} ${b-123} ${cx-7} ${b-128} ${cx} ${b-138}Z" fill="#ffe27a"/>`}
+  else if(t===2){fy=b-98;sh=b-58;
+    s=`<rect x="${cx-32}" y="${b-74}" width="64" height="74" rx="26" fill="#b8733d" ${O}/>
+    <circle cx="${cx}" cy="${b-98}" r="30" fill="#c27c43" ${O}/>
+    <path d="M${cx-24} ${b-14} l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${b-52}" r="4.5" fill="#e5484d" ${O}/><circle cx="${cx}" cy="${b-34}" r="4.5" fill="#3f9a5c" ${O}/>
+    <path d="M${cx-22} ${b-118} q22 -14 44 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`}
+  else if(t===3){fy=b-72;sh=b-60;
+    s=`<path d="M${cx-44} ${b-18} C${cx-44} ${b-72} ${cx-34} ${b-124} ${cx} ${b-124} C${cx+34} ${b-124} ${cx+44} ${b-72} ${cx+44} ${b-18} Z" fill="#e9bd3b" ${O}/>
+    <rect x="${cx-52}" y="${b-24}" width="104" height="14" rx="7" fill="#d4a52c" ${O}/>
+    <circle cx="${cx}" cy="${b-4}" r="7" fill="#c98f1c" ${O}/>
+    <path d="M${cx} ${b-126} l-20 -12 v18z M${cx} ${b-126} l20 -12 v18z" fill="#e5484d" ${O}/><circle cx="${cx}" cy="${b-127}" r="5" fill="#c8363b" ${O}/>
+    <path d="M${cx-26} ${b-100} q8 -14 18 -16" fill="none" stroke="#fff6c9" stroke-width="4" stroke-linecap="round"/>`}
+  else{fy=b-102;sh=b-52;
+    s=`<circle cx="${cx}" cy="${b-40}" r="40" fill="#fafcff" ${O}/>
+    <circle cx="${cx}" cy="${b-102}" r="29" fill="#fafcff" ${O}/>
+    <path d="M${cx-30} ${b-80} q30 12 60 0 v8 q-30 12 -60 0z" fill="#3b6fd1" ${O}/>
+    <rect x="${cx+10}" y="${b-78}" width="11" height="26" rx="4" fill="#3b6fd1" ${O}/>
+    <circle cx="${cx}" cy="${b-46}" r="4" fill="#3a2a1c"/><circle cx="${cx}" cy="${b-28}" r="4" fill="#3a2a1c"/>`}
+  let f=face(cx,fy,dx,mood);
+  if(t===4)f+=`<path d="M${cx+dx} ${fy+2} l${dx>=0?14:-14} 3 l${dx>=0?-14:14} 3z" fill="#ff8a2a"/>`;
+  return {svg:s+f,sh};
+};
+const arm=d=>`<path d="${d}" fill="none" stroke="#5a3b26" stroke-width="5" stroke-linecap="round"/>`;
+const mitt=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#c8363b" stroke="#3a2a1c" stroke-width="2"/>`;
+const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-10 -4 -20 4 -10 14 L0 22 L10 14 C20 4 10 -4 0 6Z" fill="${c}"/>`;
+
+const CHN=['tree','candle','ginger','bell','snow'];
+const AR={'tree-hug':.758,'tree-five':.717,'tree-pout':.628,'candle-hug':.717,'candle-five':.675,'candle-pout':.494,'ginger-hug':.758,'ginger-five':.761,'ginger-pout':.522,'bell-hug':.85,'bell-five':.822,'bell-pout':.658,'snow-hug':.928,'snow-five':.792,'snow-pout':.6};
+const IMG={};
+const SCN=['tree-candle-hug','candle-ginger-hug','ginger-bell-hug','bell-snow-hug','snow-tree-hug','tree-tree-five','candle-candle-five','ginger-bell-five','bell-snow-five','snow-tree-pout','tree-candle-pout','candle-ginger-pout','ginger-bell-pout','bell-snow-pout','snow-ginger-pout','ginger-ginger-five','bell-bell-five','snow-snow-five','tree-ginger-pout','bell-tree-pout'];
+const imgReady=Promise.all([...Object.keys(AR),'bg',...SCN.map(k=>'s-'+k)].map(n=>fetch(`img/${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>{IMG[n]=fr.result;ok()};fr.onerror=()=>ok();fr.readAsDataURL(b)})).catch(()=>{})));
+const pic=(el,pose,cx,bot,h,flip,rot=0)=>{const n=CHN[el]+'-'+pose,w=h*AR[n];
+  return `<ellipse cx="${cx}" cy="${bot-2}" rx="${w*.36}" ry="5" fill="#6d6a8a" opacity=".35"/><g transform="rotate(${rot} ${cx} ${bot})${flip?` translate(${2*cx} 0) scale(-1 1)`:''}"><image href="${IMG[n]||'img/'+n+'.webp'}" x="${cx-w/2}" y="${bot-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/></g>`};
+const scene=(ea,eb,pose)=>{
+  const pz={hug:'hug',hands:'hug',five:'five',back:'pout'}[pose],a=CHN[ea],b=CHN[eb];
+  let key=null,flip=false;
+  if(SCN.includes(`${a}-${b}-${pz}`))key=`s-${a}-${b}-${pz}`;else if(SCN.includes(`${b}-${a}-${pz}`)){key=`s-${b}-${a}-${pz}`;flip=true}
+  if(key)return `<svg viewBox="0 0 360 240" role="img" aria-label="두 사람의 크리스마스 캐릭터"><g${flip?' transform="translate(360 0) scale(-1 1)"':''}><image href="${IMG[key]||'img/'+key+'.webp'}" x="0" y="0" width="360" height="240" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
+  let body='',extra='';const G=216;
+  if(pose==='hug'){body=pic(eb,'hug',204,G,140,1,-3)+pic(ea,'hug',156,G,140,0,3);
+    extra=heart(181,22,1.2,'#ff5a6a')+heart(138,42,.65,'#ffb3c7')+heart(224,38,.7,'#ffb3c7')}
+  else if(pose==='hands'){body=pic(ea,'hug',132,G,138,0)+pic(eb,'hug',228,G,138,1);
+    extra=heart(180,52,1,'#ff5a6a')}
+  else if(pose==='five'){body=pic(ea,'five',138,G,140,0,4)+pic(eb,'five',222,G,140,1,-4);
+    extra=`<path d="M180 52 l4 9 10 1 -8 6 3 10 -9 -5 -9 5 3 -10 -8 -6 10 -1z" fill="#ffd36b"/><g stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round"><path d="M180 42 v-10 M166 48 l-7 -7 M194 48 l7 -7"/></g>`}
+  else{body=pic(ea,'pout',130,G,136,0)+pic(eb,'pout',230,G,136,1);}
+  return `<svg viewBox="0 0 360 240" role="img" aria-label="두 사람의 크리스마스 캐릭터"><image href="${IMG.bg||'img/bg.webp'}" x="0" y="0" width="360" height="240" preserveAspectRatio="xMidYMid slice"/>${body}${extra}</svg>`;
+};
+
+/* 양력·음력 */
+const toSolar=o=>{
+  const y=+o.y,m=+o.m,d=+o.d;
+  if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d)||y<1920||y>2025)return '';
+  const p=n=>String(n).padStart(2,'0');
+  if(o.cal==='solar'){const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?`${y}-${p(m)}-${p(d)}`:''}
+  try{const c=new KoreanLunarCalendar();if(!c.setLunarDate(y,m,d,o.cal==='leap'))return '';const r=c.getSolarCalendar();return `${r.year}-${p(r.month)}-${p(r.day)}`}catch(e){return ''}
+};
+const bdayText=o=>{const [sy,sm,sd]=o.date.split('-').map(Number);return o.cal==='solar'?`양력 ${sy}. ${sm}. ${sd}. 생`:`음력${o.cal==='leap'?'(윤달)':''} ${+o.y}. ${+o.m}. ${+o.d}. 생 · 양력 ${sy}. ${sm}. ${sd}.`};
+
+/* 단계 0: 봉투 */
+const stampsSvg=`<svg class="stm" viewBox="0 0 300 124" aria-hidden="true">
+  <g transform="translate(112 12) rotate(-4)"><rect width="88" height="104" fill="#fbf7ee"/><rect x="8" y="8" width="72" height="88" fill="#b3262c"/>
+   <polygon points="44,22 26,62 62,62" fill="#3f9a5c"/><polygon points="44,34 22,78 66,78" fill="#4caf6a"/><rect x="40" y="78" width="8" height="8" fill="#6b4226"/><path d="M44 14l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#f2c14e"/>
+   <text x="44" y="94" text-anchor="middle" font-family="Cinzel,serif" font-size="10" fill="#fbf7ee" font-weight="700">XMAS</text></g>
+  <g transform="translate(206 6)"><rect width="92" height="112" fill="#fbf7ee"/><rect x="8" y="8" width="76" height="96" fill="#2f4f9a"/>
+   <circle cx="46" cy="52" r="20" fill="#8a5a36"/><circle cx="39" cy="48" r="7" fill="#fff6e0"/><circle cx="53" cy="48" r="7" fill="#fff6e0"/><circle cx="39" cy="48" r="3" fill="#d98b1f"/><circle cx="53" cy="48" r="3" fill="#d98b1f"/><path d="M46 52l-3 3h6z" fill="#e3a13a"/><path d="M32 36h28l-3-8H35z" fill="#c8363b"/>
+   <text x="46" y="92" text-anchor="middle" font-family="Cinzel,serif" font-size="11" fill="#fbf7ee" font-weight="700">AIR · 12:00</text></g>
+  <g fill="none" stroke="#3a3a4a" stroke-width="2" opacity=".7"><circle cx="52" cy="62" r="38"/><circle cx="52" cy="62" r="29"/>
+   <path d="M94 48q9 -6 18 0t18 0t18 0M94 62q9 -6 18 0t18 0t18 0M94 76q9 -6 18 0t18 0t18 0"/></g>
+  <g font-family="Cinzel,serif" font-weight="700" fill="#3a3a4a" opacity=".8" text-anchor="middle"><text x="52" y="58" font-size="10">24 DEC</text><text x="52" y="72" font-size="10">12 - AM</text></g>
+</svg>`;
+const tagSvg=`<svg class="tag" viewBox="0 0 170 46" aria-hidden="true"><rect x="1" y="1" width="168" height="44" fill="none" stroke="#2f4f9a" stroke-width="2"/><rect x="6" y="6" width="158" height="16" fill="#2f4f9a"/><path d="M14 14l10-3 4-5 2 1-2 5 6 2-1 2-6-1-3 5-2-1 1-5-9 1z" fill="#fbf7ee"/><text x="44" y="18" font-family="Cinzel,serif" font-size="10" font-weight="700" fill="#fbf7ee">VIA AIR MAIL</text><text x="85" y="38" text-anchor="middle" font-family="Cinzel,serif" font-size="10" font-weight="700" fill="#c8363b">CHRISTMAS POST</text></svg>`;
+const step0=()=>{
+  view.innerHTML=`<div class="stage"><div style="width:100%"><button class="letter" id="open" type="button" aria-label="편지를 열어 사주 궁합 보내기"><div class="air"><div class="envp">${tagSvg}${stampsSvg}<div><h2>Sent Letters</h2></div></div></div></button><p class="tapme">편지를 눌러 주세요</p></div></div>`;
+  $('open').addEventListener('click',()=>{const b=$('open');b.classList.add('fly');setTimeout(()=>{st.step=1;render()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:650)});
+};
+
+/* 단계 1: 우표 편지지 */
+const step1=()=>{
+  const tsel=(id,v)=>`<select id="${id}" aria-label="태어난 시간"><option value="">모름</option>${TIMES.map((t,i)=>`<option value="${i}" ${v===String(i)?'selected':''}>${t}</option>`).join('')}</select>`;
+  view.innerHTML=`<div class="sheet"><form class="stp" id="f1" novalidate>
+    <p class="date">${today()}</p>
+    <p class="ln"><span class="to">To.</span><input id="bn" class="nm" maxlength="16" autocomplete="off" aria-label="받는 사람 이름 (성 포함)" placeholder="받는 사람 이름" value="${esc(st.b.name)}"> 에게</p>
+    <p class="ln">생일은 <span class="cal"><select id="bc" aria-label="받는 사람 달력">${['solar','lunar','leap'].map((k,i)=>`<option value="${k}" ${st.b.cal===k?'selected':''}>${['양력','음력','음력(윤달)'][i]}</option>`).join('')}</select></span> <input id="by" type="number" inputmode="numeric" min="1920" max="2025" class="yy" aria-label="받는 사람 태어난 해" placeholder="2000" value="${esc(st.b.y||'')}">년 <input id="bm" type="number" inputmode="numeric" min="1" max="12" class="md" aria-label="받는 사람 태어난 달" placeholder="1" value="${esc(st.b.m||'')}">월 <input id="bd" type="number" inputmode="numeric" min="1" max="31" class="md" aria-label="받는 사람 태어난 날" placeholder="1" value="${esc(st.b.d||'')}">일, 태어난 시간은 ${tsel('bt',st.b.time)}</p>
+    <p class="body">올해 크리스마스, 우리 둘의 사주 궁합을 담아 이 편지를 보내요.<br>우리는 <select id="rel" aria-label="관계">${Object.entries(REL).map(([k,v])=>`<option value="${k}" ${k===st.rel?'selected':''}>${v}</option>`).join('')}</select> 사이니까요.</p>
+    <p class="ln"><span class="from">From.</span><input id="an" class="nm" maxlength="16" autocomplete="off" aria-label="보내는 사람 이름 (성 포함)" placeholder="보내는 사람 이름" value="${esc(st.a.name)}"></p>
+    <p class="ln">내 생일은 <span class="cal"><select id="ac" aria-label="보내는 사람 달력">${['solar','lunar','leap'].map((k,i)=>`<option value="${k}" ${st.a.cal===k?'selected':''}>${['양력','음력','음력(윤달)'][i]}</option>`).join('')}</select></span> <input id="ay" type="number" inputmode="numeric" min="1920" max="2025" class="yy" aria-label="보내는 사람 태어난 해" placeholder="2000" value="${esc(st.a.y||'')}">년 <input id="am" type="number" inputmode="numeric" min="1" max="12" class="md" aria-label="보내는 사람 태어난 달" placeholder="1" value="${esc(st.a.m||'')}">월 <input id="ad" type="number" inputmode="numeric" min="1" max="31" class="md" aria-label="보내는 사람 태어난 날" placeholder="1" value="${esc(st.a.d||'')}">일, 태어난 시간은 ${tsel('at',st.a.time)}</p>
+    <p class="err" id="err" role="status"></p>
+    <div class="seal"><button type="submit">편지<br>부치기</button></div>
+    <p class="ps">P.S. 이름은 성까지 적어 주세요. 태어난 시간을 모르면 "모름"으로 두면 돼요. 적은 내용은 저장되지 않아요.</p>
+  </form></div>`;
+  $('f1').addEventListener('submit',e=>{
+    e.preventDefault();
+    const g=w=>{const o={name:$(w+'n').value.trim(),cal:$(w+'c').value,y:$(w+'y').value.trim(),m:$(w+'m').value.trim(),d:$(w+'d').value.trim(),time:$(w+'t').value};o.date=toSolar(o);return o};
+    const a=g('a'),b=g('b');
+    if(a.name.length<2||b.name.length<2){$('err').textContent='두 사람의 이름을 성까지 모두 적어 주세요.';return}
+    if(!a.y||!a.m||!a.d||!b.y||!b.m||!b.d){$('err').textContent='두 사람의 생일을 모두 적어 주세요.';return}
+    if(!a.date||!b.date){$('err').textContent=`${!b.date?'받는':'보내는'} 사람의 생일이 달력에 없는 날짜예요. 양력·음력과 윤달 여부를 확인해 주세요.`;return}
+    st={step:2,a,b,rel:$('rel').value};compute();render();window.scrollTo({top:0,behavior:'smooth'});
+  });
+};
+
+/* 궁합 계산 */
+const compute=()=>{
+  const A=saju(st.a.date,st.a.time),B=saju(st.b.date,st.b.time);
+  const ea=EL[A.el],eb=EL[B.el],an=st.a.name,bn=st.b.name;
+  let dS,dT,dL,carol;
+  if(A.el===B.el){dS=10;dL='같은 기운';carol='다 같이 부르는 합창 캐럴';dT=`두 사람 모두 <b>${ea.k}(${ea.h})</b>의 기운이에요. 같은 ${ea.sym}처럼 말하지 않아도 마음이 통해요.`}
+  else if((A.el+1)%5===B.el){dS=16;dL='상생';carol='따뜻한 어쿠스틱 캐럴';dT=`${esc(an)}님의 <b>${ea.sym}(${ea.h})</b> 기운이 ${esc(bn)}님의 <b>${eb.sym}(${eb.h})</b> 기운을 살려 주는 <b>상생</b>이에요. ${esc(an)}님이 먼저 마음을 건네면 금방 따뜻해져요.`}
+  else if((B.el+1)%5===A.el){dS=16;dL='상생';carol='따뜻한 어쿠스틱 캐럴';dT=`${esc(bn)}님의 <b>${eb.sym}(${eb.h})</b> 기운이 ${esc(an)}님의 <b>${ea.sym}(${ea.h})</b> 기운을 살려 주는 <b>상생</b>이에요. 늘 받기만 했다면 이번엔 먼저 카드를 보내 보세요.`}
+  else{dS=4;dL='상극';carol='리듬이 통통 튀는 재즈 캐럴';dT=`<b>${ea.sym}(${ea.h})</b>과 <b>${eb.sym}(${eb.h})</b>은 서로 부딪히는 <b>상극</b>이에요. 티격태격하지만 그만큼 서로를 단단하게 만들어 줘요.`}
+  const pin=l=>l.some(g=>g.includes(A.zod)&&g.includes(B.zod));
+  let zS,zT,zL;
+  if(A.zod===B.zod){zS=6;zL='같은 띠';zT=`둘 다 <b>${ZOD[A.zod]}띠</b>라 생각하는 방식이 닮았어요.`}
+  else if(pin(YUKHAP)){zS=10;zL='육합';zT=`${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 서로 짝을 이루는 <b>육합</b>이에요.`}
+  else if(pin(SAMHAP)){zS=8;zL='삼합';zT=`${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 힘을 합치는 <b>삼합</b>이에요.`}
+  else if(Math.abs(A.zod-B.zod)===6){zS=-2;zL='충';zT=`${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 정반대인 <b>충</b>이라 자주 투닥거리지만, 그래서 심심할 틈이 없어요.`}
+  else{zS=4;zL='무난';zT=`${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 무난하게 잘 어울려요.`}
+  const weak=c=>c.indexOf(Math.min(...c));
+  const wa=weak(A.cnt),wb=weak(B.cnt);let cS=0,cT='';
+  if(B.cnt[wa]>=2){cS+=5;cT+=`${esc(an)}님에게 부족한 <b>${EL[wa].k}</b> 기운을 ${esc(bn)}님이 채워 줘요. `}
+  if(A.cnt[wb]>=2){cS+=5;cT+=`${esc(bn)}님에게 부족한 <b>${EL[wb].k}</b> 기운은 ${esc(an)}님이 채워 줘요.`}
+  if(!cT)cT='두 사람은 각자 자기 기운이 뚜렷해서, 서로의 다름을 구경하는 재미가 있어요.';
+  const pose=A.el===B.el?'five':((A.el+1)%5===B.el||(B.el+1)%5===A.el)?'hug':'back';
+  const [lo,hi]={hug:[86,99],five:[76,89],back:[60,75]}[pose];
+  const raw=zS+cS+hash([an,bn].sort().join('|'))%4+2;
+  const pct=Math.round(lo+(hi-lo)*Math.min(raw,25)/25);
+  const tier={hug:'찰떡궁합',hands:'손잡고 걷는 궁합',five:'티키타카 궁합',back:'투닥투닥 궁합'}[pose];
+  const nick=A.el===B.el?`쌍둥이 ${ea.sym} 듀오`:`${josa(ea.sym,'과','와')} ${eb.sym} 콤비`;
+  const owl={hug:'이 정도면 크리스마스 특급 배달감이에요! 꼭 안아 주세요.',hands:'서로를 잘 아는 두 사람이네요. 카드가 금방 도착하겠어요.',five:'손발이 척척 맞는 사이예요. 같이 놀면 제일 재미있어요.',back:'투닥거려도 결국 서로를 찾는 사이예요. 카드 한 장이면 금방 풀려요.'}[pose];
+  R={A,B,ea,eb,an,bn,dS,dT,dL,zS,zT,zL,cS,cT,carol,pct,pose,tier,nick,owl,no:String(1225000+hash(an+bn+st.a.date+st.b.date)%9999).slice(-4)};
+};
+
+/* 긴 풀이 문장 */
+const LONG=[
+ '트리처럼 곧게 자라며 주변을 넉넉하게 품는 사람이에요. 한 번 마음을 주면 오래 곁을 지키고, 다른 사람이 자라는 모습을 진심으로 응원해요. 다만 혼자 다 짊어지려는 버릇이 있어서, 가끔은 "기대도 괜찮아"라는 말을 들어야 해요.',
+ '촛불처럼 있는 곳을 환하게 밝히는 사람이에요. 표현이 솔직하고 열정이 많아서 사람들이 자연스럽게 곁으로 모여들어요. 마음이 빨리 타오르는 만큼 금방 지치기도 하니, 따뜻하게 쉬어 갈 자리가 필요해요.',
+ '진저쿠키처럼 달콤하고 든든한 사람이에요. 누가 기대도 흔들리지 않는 믿음직함이 있고, 사람과 사람 사이를 부드럽게 이어 줘요. 생각이 깊어 결정이 느릴 때도 있지만, 한 번 정하면 끝까지 지켜 내요.',
+ '종소리처럼 맑고 분명한 사람이에요. 옳고 그름이 뚜렷하고, 말 한마디로 흐트러진 분위기를 정리하는 힘이 있어요. 겉으로는 단단해 보여도 속은 여려서, 다정한 말 한마디에 크게 울리는 사람이에요.',
+ '눈사람처럼 조용하지만 오래 마음에 남는 사람이에요. 상대의 마음을 잘 읽고, 깊이 생각한 뒤에 움직여요. 감정을 쉽게 드러내지 않아서, 먼저 다가와 물어봐 주는 사람에게 마음을 활짝 열어요.'];
+const STRONG=['새로운 일을 시작하는 힘이 좋아요','에너지와 표현력이 넘쳐요','안정감과 끈기가 강해요','결단력과 정리하는 힘이 있어요','생각이 깊고 감수성이 풍부해요'];
+const WEAK=['새로운 시작 앞에서 잠깐 망설일 수 있어요','마음을 말로 꺼내는 데 시간이 걸려요','가끔 마음이 붕 떠서 중심을 찾고 싶어져요','결정을 자꾸 미루게 될 때가 있어요','바쁘게 달리다 쉬는 걸 잊기 쉬워요'];
+const GEN={'0-1':'트리 장작이 촛불을 더 오래 타오르게 하듯','1-2':'촛불의 온기가 진저쿠키를 노릇하게 구워 내듯','2-3':'단단한 땅속에서 종을 만들 쇠가 나오듯','3-4':'차가운 종 끝에 맺힌 물방울이 눈이 되어 내리듯','4-0':'눈 녹은 물이 트리를 쑥쑥 자라게 하듯'};
+const CLASH={'0-2':'트리 뿌리가 진저쿠키 집 바닥을 파고드는 것처럼','2-4':'진저쿠키 집이 눈 녹은 물길을 막아서는 것처럼','4-1':'눈사람이 촛불 곁에 가면 촛불이 꺼질까 걱정되는 것처럼','1-3':'촛불의 열기가 종을 달구는 것처럼','3-0':'종을 만든 쇠가 트리 가지를 다듬는 것처럼'};
+const GIFTWHY=['오래 곁에 두고 볼 수 있는 선물을 좋아해요','분위기를 환하게 만드는 선물에 기뻐해요','몸과 마음을 포근하게 감싸 주는 선물을 좋아해요','작아도 반짝이고 의미가 분명한 선물을 좋아해요','마음이 담긴 글과 조용한 시간을 선물로 느껴요'];
+
+const personText=(name,P,e)=>{
+  const c=P.cnt,mx=c.indexOf(Math.max(...c)),mn=c.indexOf(Math.min(...c));
+  const hourT=P.hour?'':' 태어난 시간을 몰라서 시주는 비워 두고 봤어요.';
+  return `<p>${esc(name)}님의 일간은 <b style="color:${e.c}">${STEM_K[P.day.s]}${e.k}(${STEM_H[P.day.s]}${e.h})</b>, 크리스마스로 치면 <b>${e.sym}</b>예요. ${LONG[P.el]}</p>
+  <p>사주 전체를 보면 <b style="color:${EL[mx].c}">${EL[mx].k}</b> 기운이 가장 많아서 ${STRONG[mx]}. 반대로 <b style="color:${EL[mn].c}">${EL[mn].k}</b> 기운은 적은 편이라 ${WEAK[mn]}.${hourT}</p>`;
+};
+const pillarsHtml=P=>{
+  const col=(lb,p,day)=>p?`<div class="pc${day?' day':''}"><span>${lb}</span><b style="color:${EL[Math.floor(p.s/2)].c}">${STEM_H[p.s]}</b><b style="color:${EL[BR_EL[p.b]].c}">${BR_H[p.b]}</b><small>${STEM_K[p.s]}${BR_K[p.b]}</small></div>`
+    :`<div class="pc"><span>${lb}</span><b style="color:#b6aa95">?</b><b style="color:#b6aa95">?</b><small>모름</small></div>`;
+  return `<div class="pcs">${col('시',P.hour)}${col('일',P.day,true)}${col('월',P.month)}${col('년',P.year)}</div>
+  <p class="dots">${EL.map((e,i)=>`<span><i style="background:${e.c}"></i>${e.k} ${P.cnt[i]}</span>`).join('')}</p>`;
+};
+
+/* 단계 2: 풀이 편지 */
+const step2=()=>{
+  const r=R,A=r.A,B=r.B;
+  let rel;
+  if(A.el===B.el)rel=`<p>두 사람의 일간은 똑같이 <b>${r.ea.k}(${r.ea.h})</b>이에요. 같은 ${r.ea.sym} 두 개가 나란히 서 있는 모습이라, 굳이 설명하지 않아도 서로의 기분과 속도를 알아채요. 좋아하는 것도, 싫어하는 것도 비슷해서 함께 있으면 편안해요.</p><p>다만 둘 다 같은 쪽으로 기울기 쉬워서, 한 사람이 지치면 다른 사람도 같이 지칠 수 있어요. 번갈아 가며 서로를 챙겨 주는 순서를 정해 두면 더 오래 따뜻해요.</p>`;
+  else{
+    const g=(x,y)=>(x+1)%5===y;
+    if(g(A.el,B.el)||g(B.el,A.el)){const [gi,ri,gn,rn]=g(A.el,B.el)?[A.el,B.el,r.an,r.bn]:[B.el,A.el,r.bn,r.an];
+      rel=`<p>${GEN[gi+'-'+ri]}, ${esc(gn)}님의 <b>${EL[gi].sym}(${EL[gi].h})</b> 기운이 ${esc(rn)}님의 <b>${EL[ri].sym}(${EL[ri].h})</b> 기운을 살려 주는 <b>상생</b> 관계예요. 함께 있을수록 서로가 더 나아지는, 사주에서 가장 반기는 짝이에요.</p><p>${esc(gn)}님은 주는 기쁨을, ${esc(rn)}님은 받는 고마움을 자연스럽게 느끼는 사이예요. 이번 크리스마스에는 평소와 반대로 ${esc(rn)}님이 먼저 마음을 전해 보면, 두 사람 사이가 한층 더 깊어질 거예요.</p>`}
+    else{const [ai,ti,an2,tn]=(A.el+2)%5===B.el?[A.el,B.el,r.an,r.bn]:[B.el,A.el,r.bn,r.an];
+      rel=`<p>${CLASH[ai+'-'+ti]}, ${esc(an2)}님의 <b>${EL[ai].sym}(${EL[ai].h})</b> 기운과 ${esc(tn)}님의 <b>${EL[ti].sym}(${EL[ti].h})</b> 기운은 서로 부딪히는 <b>상극</b>이에요. 생각하는 방식이 달라서 가끔은 "왜 저렇게 하지?" 싶은 순간이 있어요.</p><p>하지만 상극은 나쁜 궁합이 아니라, 서로를 다듬어 주는 궁합이에요. 내가 못 보는 부분을 상대가 짚어 주기 때문에, 시간이 지날수록 둘 다 더 단단해져요. 부딪힐 때는 이기려 하기보다 "너는 그렇게 보는구나" 한마디를 먼저 건네 보세요.</p>`}
+  }
+  const ZL={
+    '같은 띠':`<p>두 사람 모두 <b>${ZOD[A.zod]}띠</b>예요. 같은 해의 기운을 타고나서 관심사나 웃음 포인트가 닮았고, 오래 알고 지낸 친구처럼 금방 편해져요.</p>`,
+    '육합':`<p><b>${ZOD[A.zod]}띠</b>와 <b>${ZOD[B.zod]}띠</b>는 서로 짝을 이루는 <b>육합</b>이에요. 열두 띠 중에서 둘이 만나 하나가 되는 관계라, 함께 무언가를 할 때 손발이 척척 맞아요.</p>`,
+    '삼합':`<p><b>${ZOD[A.zod]}띠</b>와 <b>${ZOD[B.zod]}띠</b>는 같은 방향을 바라보는 <b>삼합</b>이에요. 목표가 생기면 서로 밀어주고 끌어주면서 혼자일 때보다 훨씬 큰 힘을 내요.</p>`,
+    '충':`<p><b>${ZOD[A.zod]}띠</b>와 <b>${ZOD[B.zod]}띠</b>는 서로 마주 보는 <b>충</b>이에요. 성격이 정반대라 자주 투닥거리지만, 그만큼 서로에게 새로운 자극이 되고 같이 있으면 심심할 틈이 없어요.</p>`,
+    '무난':`<p><b>${ZOD[A.zod]}띠</b>와 <b>${ZOD[B.zod]}띠</b>는 크게 부딪힐 일 없이 무난하게 어울리는 사이예요. 서로의 영역을 존중해 주는 편안한 관계예요.</p>`}[r.zL];
+  view.innerHTML=`<article class="sheet"><div class="ltr">
+    <p class="date">${today()}</p>
+    <p class="hd"><span class="to">To.</span> ${esc(r.bn)} &nbsp; <span class="to">From.</span> ${esc(r.an)}</p>
+    <div class="seal2" aria-label="궁합 ${r.pct}퍼센트"><b>${r.pct}%</b><span>${r.tier}</span></div>
+    <h2 class="nk">${esc(r.nick)}</h2>
+    <div class="pic">${scene(A.el,B.el,r.pose)}</div>
+
+    <h3>두 사람의 사주</h3>
+    <div class="twin"><div><h4>${esc(r.an)}</h4><p class="bd">${bdayText(st.a)}</p>${pillarsHtml(A)}</div><div><h4>${esc(r.bn)}</h4><p class="bd">${bdayText(st.b)}</p>${pillarsHtml(B)}</div></div>
+
+    <h3>${esc(r.an)}님은 이런 사람이에요</h3>${personText(r.an,A,r.ea)}
+    <h3>${esc(r.bn)}님은 이런 사람이에요</h3>${personText(r.bn,B,r.eb)}
+
+    <h3>두 사람의 기운이 만나면</h3>${rel}
+    <h3>띠로 보는 궁합</h3>${ZL}
+    <h3>서로를 채워 주는 부분</h3><p>${r.cT} 사주에서는 한쪽에 부족한 기운을 다른 쪽이 가지고 있으면, 함께 있을 때 자연스럽게 균형이 맞춰진다고 봐요.</p>
+
+    <h3>함께하면 좋은 크리스마스</h3><p>올해 크리스마스에는 <b>${r.ea.act}</b>를 추천해요. ${esc(r.an)}님의 ${r.ea.sym} 기운이 가장 편안해지는 방식이라, 두 사람 모두 자연스럽게 웃게 될 거예요. 거창하지 않아도 괜찮아요. 함께 보낸 시간이 그대로 선물이 되니까요.</p>
+
+    <h3>${esc(r.bn)}님에게 어울리는 선물</h3><p>${esc(r.bn)}님은 ${GIFTWHY[B.el]}. 그래서 <b>${r.eb.gift}</b>를 추천해요. 선물과 함께 짧은 손편지 한 줄을 붙이면 ${r.eb.sym} 같은 ${esc(r.bn)}님의 마음에 오래 남을 거예요.</p>
+    <p class="owl2">${r.owl} 오늘 밤, 이 편지가 ${esc(r.bn)}님에게 꼭 닿기를 바랄게요.</p>
+    <p class="sign2">크리스마스 우체국장 부엉이 드림</p>
+    <p class="ps">절기는 평균 날짜로, 자정 전후 시간은 단순하게 계산한 재미용 사주예요.</p>
+    <div class="ltr-end"><button class="pen" id="back" type="button">← 편지 다시 쓰기</button><button class="wax" id="print" type="button">영수증<br>뽑기</button></div>
+  </div></article>`;
+  $('back').addEventListener('click',()=>{st.step=1;render()});
+  $('print').addEventListener('click',()=>{st.step=3;render();window.scrollTo({top:0,behavior:'smooth'})});
+};
+
+/* 영수증 내용 */
+const today=()=>{const d=new Date();return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`};
+const rows=()=>{const r=R;return [
+ {c:'12시, 크리스마스 우체국',big:1},{c:'CHRISTMAS POST · MATCH DESK'},{hr:1},
+ {l:'접수번호',r:'No.1225-'+r.no},{l:'발행일',r:today()},{hr:1},
+ {l:'보내는 사람',r:r.an},{l:'받는 사람',r:r.bn},{l:'관계',r:REL[st.rel]},{hr:1},
+ {l:r.an,r:`${STEM_K[r.A.day.s]}${r.ea.k} ${r.ea.sym} · ${ZOD[r.A.zod]}띠`},
+ {l:r.bn,r:`${STEM_K[r.B.day.s]}${r.eb.k} ${r.eb.sym} · ${ZOD[r.B.zod]}띠`},{hr:1},
+ {l:'오행 궁합 ('+r.dL+')',r:'+'+r.dS},{l:'띠 궁합 ('+r.zL+')',r:(r.zS>=0?'+':'')+r.zS},{l:'기운 보완',r:'+'+r.cS},{hr:1},
+ {l:'TOTAL',r:r.pct+'%',bold:1},{c:r.tier+' · '+r.nick},{hr:1},
+ {p:'함께할 일: '+r.ea.act},{p:r.bn+'님 선물: '+r.eb.gift},{hr:1},
+ {code:1},{c:'MERRY CHRISTMAS · THANK YOU'}
+]};
+
+/* 단계 3 */
+const step3=()=>{
+  const r=R;
+  const html=rows().map(x=>x.hr?'<div class="r-hr"></div>':x.code?'<div class="bar-code"></div>':x.c?`<div class="r-c${x.big?' r-big':''}">${esc(x.c)}</div>`:x.p?`<div class="r-p">${esc(x.p)}</div>`:`<div class="r-row"${x.bold?' style="font-weight:700;font-size:16px"':''}><span>${esc(x.l)}</span><span>${esc(x.r)}</span></div>`).join('');
+  view.innerHTML=`<section class="wall">
+    <div class="box"><div class="brand">CHRISTMAS POST</div>
+      <div class="door"><div class="slot"></div><div class="clip"><div class="receipt print" id="rc">${scene(r.A.el,r.B.el,r.pose)}${html}</div></div></div>
+      <div class="foot">12:00 · 크리스마스 우체국 · 마음 배달 전용</div></div>
+    <div class="share"><button class="s1" id="save" type="button">저장하기</button><a class="s2" id="post" href="https://adaptable-oriole-a63.notion.site/428abd190c74814898baeae3d70a72bd?pvs=105" target="_blank" rel="noopener">편지함에 부치기</a><button class="s3" id="again" type="button">다른 사람과 보기</button></div>
+        <div class="msg" id="msg" role="status"></div>
+    <div class="shot" id="shot"></div>
+  </section>`;
+  $('again').addEventListener('click',()=>{st={step:1,a:st.a,b:{name:'',cal:'solar',y:'',m:'',d:'',date:'',time:''},rel:'friend'};render()});
+  $('post').addEventListener('click',()=>{savePng().then(()=>{$('msg').textContent='영수증 이미지를 저장했어요. 열린 노션 편지함의 "편지 부치기"에 이미지를 올리고 한마디를 남겨 주세요.'})});
+  $('save').addEventListener('click',savePng);
+};
+
+/* 영수증 이미지 만들기 */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const makePng=async()=>{
+  await imgReady;
+  try{await document.fonts.load('26px "Nanum Gothic Coding"');await document.fonts.load('bold 26px "Nanum Gothic Coding"')}catch(e){}
+  const r=R,S=2,W=360*S,pad=22*S,lh=24*S,font=n=>`${n*S}px "Nanum Gothic Coding", monospace`;
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+  ctx.font=font(13);
+  const wrap=(t,max)=>{const out=[];let cur='';for(const ch of t){if(ctx.measureText(cur+ch).width>max){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out};
+  const R2=rows();let h=pad+240*S*(W-2*pad)/(360*S)+14*S;
+  const plan=R2.map(x=>{if(x.hr)return{x,h:18*S};if(x.code)return{x,h:60*S};if(x.p){const ls=wrap(x.p,W-2*pad);return{x,ls,h:ls.length*lh}}return{x,h:x.big?34*S:lh}});
+  h+=plan.reduce((a,p)=>a+p.h,0)+pad+12*S;
+  cv.width=W;cv.height=Math.ceil(h);
+  ctx.fillStyle='#fbf8f1';ctx.fillRect(0,0,W,h);
+  ctx.fillStyle='#ffffff';for(let x=0;x<W;x+=14*S){ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x+7*S,h-8*S);ctx.lineTo(x+14*S,h);ctx.fill()}
+  const img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene(r.A.el,r.B.el,r.pose).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" ')));
+  const iw=W-2*pad,ih=iw*240/360;ctx.drawImage(img,pad,pad,iw,ih);
+  let y=pad+ih+14*S;ctx.fillStyle='#2b2118';ctx.textBaseline='middle';
+  for(const p of plan){const x=p.x;
+    if(x.hr){ctx.strokeStyle='#9a8a74';ctx.setLineDash([6*S,5*S]);ctx.lineWidth=1.5*S;ctx.beginPath();ctx.moveTo(pad,y+p.h/2);ctx.lineTo(W-pad,y+p.h/2);ctx.stroke();ctx.setLineDash([])}
+    else if(x.code){let cx=pad;const pat=[2,2,1,3,3,1,1,2,2,3,1,1];let i=0;while(cx<W-pad){const w=pat[i%pat.length]*S;if(i%2===0)ctx.fillRect(cx,y+10*S,w,40*S);cx+=w;i++}}
+    else if(x.p){ctx.font=font(13);ctx.textAlign='left';p.ls.forEach((l,i)=>ctx.fillText(l,pad,y+lh*i+lh/2))}
+    else if(x.c){ctx.font=x.big?`bold ${20*S}px "Nanum Gothic Coding", monospace`:font(13);ctx.textAlign='center';ctx.fillText(x.c,W/2,y+p.h/2)}
+    else{ctx.font=x.bold?`bold ${16*S}px "Nanum Gothic Coding", monospace`:font(13);ctx.textAlign='left';ctx.fillText(x.l,pad,y+p.h/2);ctx.textAlign='right';ctx.fillText(x.r,W-pad,y+p.h/2)}
+    y+=p.h}
+  return await new Promise(ok=>cv.toBlob(ok,'image/png'));
+};
+let dlP=null;
+const getDl=()=>{if(!dlP)dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);return dlP};
+const showShot=blob=>{const u=URL.createObjectURL(blob);$('shot').style.display='block';$('shot').innerHTML='영수증 이미지예요. 길게 누르거나 오른쪽 클릭해서 저장하세요.';const im=new Image();im.src=u;im.alt='크리스마스 궁합 영수증';$('shot').appendChild(im)};
+const savePng=async()=>{
+  $('msg').textContent='영수증을 이미지로 만드는 중이에요...';
+  let blob;try{blob=await makePng()}catch(e){$('msg').textContent='이미지를 만들지 못했어요. 화면을 캡처해 주세요.';return}
+  const dl=await getDl();
+  if(!dl){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`크리스마스-궁합-${R.an}-${R.bn}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}showShot(blob);$('msg').textContent='영수증을 저장했어요. 저장이 안 됐다면 아래 이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.';return}
+  try{await dl.save({filename:`크리스마스-궁합-${R.an}-${R.bn}.png`,data:blob});$('msg').textContent='영수증을 저장했어요.'}
+  catch(e){if(e&&e.code==='declined'){$('msg').textContent='저장을 취소했어요.'}else{showShot(blob);$('msg').textContent=''}}
+};
+
+const render=()=>{[step0,step1,step2,step3][st.step]()};
+render();
+getDl();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 관계도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 조용한 크리스마스 이브 밤의 우체국 접수 창구
+   IDEA: 우체국 접수 카드와, 별을 중심으로 사람들이 모이는 밤하늘 지도
+   PICTURE: 금빛 별 "나"를 중심으로 관계별 색 원이 놓이는 큰 관계도
+   COLOUR and TYPE: 밤 남색 바탕, 별빛 금색, 우체통 빨강 / Jua 제목 + Gowun Dodum 본문
+   LAYOUT: 넓은 화면은 왼쪽 접수 카드, 오른쪽 관계도. 좁으면 관계도 위, 카드 아래 */
+:root{color-scheme:dark;--bg:#0d1633;--bg2:#162250;--ink:#f4efe3;--soft:#b9c2dd;--gold:#f2c14e;--red:#c8363b;--paper:#f6eedb;--paperink:#3a2a1c;--line:#2a3a75}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 70% 0%,#1c2b63 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+header{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:22px max(4vw,16px) 6px}
+header svg{flex:none}
+h1{font:400 clamp(28px,4vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+.sub{margin:2px 0 0;color:var(--soft);font-size:14px}
+main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;padding:14px max(4vw,16px) 32px;max-width:1240px}
+.card{background:var(--paper);color:var(--paperink);border-radius:14px;padding:20px;box-shadow:0 10px 30px #0006;position:relative}
+.card::before{content:"";position:absolute;inset:8px;border:1.5px dashed #c9b48c;border-radius:10px;pointer-events:none}
+.card h2{font:400 22px/1.2 Jua,sans-serif;margin:0 0 4px;color:var(--red)}
+.card p.hint{margin:0 0 14px;font-size:14px;color:#6e5a44}
+label{display:block;font-size:14px;margin:12px 0 6px;font-weight:700}
+input,select{width:100%;font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5px solid #cdb994;border-radius:8px;background:#fffaf0;color:var(--paperink);min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.flakes{display:flex;gap:6px}
+.flakes button{flex:1;min-height:44px;border:1.5px solid #cdb994;background:#fffaf0;border-radius:8px;cursor:pointer;font-size:18px;color:#b9a27a}
+.flakes button.on{background:#dfe9ff;color:#2f4fa8;border-color:#8ea6e6}
+.go{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--red);color:#fff;font:400 18px Jua,sans-serif;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+ul.people{list-style:none;margin:16px 0 0;padding:0;border-top:1.5px dashed #c9b48c}
+ul.people li{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #e6d8b8;font-size:15px}
+ul.people .dot{width:12px;height:12px;border-radius:50%;flex:none}
+ul.people .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.people .x{border:0;background:none;color:#9b8466;font-size:20px;min-width:44px;min-height:36px;cursor:pointer}
+.row{display:flex;gap:8px;margin-top:12px}
+.ghost{flex:1;min-height:44px;border:1.5px solid #cdb994;background:transparent;border-radius:8px;color:#6e5a44;font:15px "Gowun Dodum",sans-serif;cursor:pointer}
+.mapwrap{background:linear-gradient(#111d45cc,#0b1430cc);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.fig{position:relative;min-height:440px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus circle.body{stroke:var(--gold);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--soft);padding:8px 4px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.pop{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(92%,360px);background:var(--paper);color:var(--paperink);border-radius:14px;padding:16px;box-shadow:0 12px 30px #0008;text-align:center;display:none}
+.pop.show{display:block}
+.pop p{margin:0 0 12px;font-size:17px}
+.pop .row{margin:0}
+.pop .go{margin:0;flex:1}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.mapwrap{order:-1}.fig{min-height:360px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header>
+  <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+    <ellipse cx="28" cy="33" rx="17" ry="19" fill="#8a5a36"/>
+    <ellipse cx="28" cy="38" rx="11" ry="12" fill="#c99b6d"/>
+    <circle cx="21" cy="27" r="7" fill="#fff6e0"/><circle cx="35" cy="27" r="7" fill="#fff6e0"/>
+    <circle cx="21" cy="27" r="3.4" fill="#d98b1f"/><circle cx="35" cy="27" r="3.4" fill="#d98b1f"/>
+    <circle cx="21" cy="27" r="7.5" fill="none" stroke="#e7c062" stroke-width="1.4"/>
+    <circle cx="35" cy="27" r="7.5" fill="none" stroke="#e7c062" stroke-width="1.4"/>
+    <path d="M28 31l-3 3h6z" fill="#e3a13a"/>
+    <path d="M13 15h30l-3-8H16z" fill="#c8363b"/><rect x="12" y="14" width="32" height="4" rx="2" fill="#9e252a"/>
+    <circle cx="40" cy="10" r="2.4" fill="#2f8a52"/><circle cx="43" cy="12" r="2" fill="#d8323a"/>
+  </svg>
+  <div>
+    <h1>크리스마스 관계도</h1>
+    <p class="sub">12시, 크리스마스 우체국 · 접수 창구</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle">우체부 접수 카드</h2>
+    <p class="hint">올해 고마웠던 사람, 보고 싶은 사람을 한 명씩 접수해 주세요. 최대 10명까지 가능해요.</p>
+    <form id="f" novalidate>
+      <label for="name">이름 또는 닉네임</label>
+      <input id="name" maxlength="12" autocomplete="off" placeholder="예: 지우">
+      <label for="rel">관계</label>
+      <select id="rel">
+        <option value="family">가족</option>
+        <option value="friend" selected>친구</option>
+        <option value="love">연인</option>
+        <option value="work">동료</option>
+        <option value="etc">기타</option>
+      </select>
+      <label id="closeLbl">친한 정도</label>
+      <div class="flakes" id="flakes" role="radiogroup" aria-labelledby="closeLbl"></div>
+      <label for="last">마지막 연락</label>
+      <select id="last">
+        <option value="week">이번 주</option>
+        <option value="month">이번 달</option>
+        <option value="year">올해</option>
+        <option value="long">오래됨</option>
+      </select>
+      <button class="go" id="addBtn" type="submit">접수하기</button>
+      <div class="err" id="err" role="status"></div>
+    </form>
+    <ul class="people" id="list"></ul>
+    <div class="row">
+      <button class="ghost" id="sample" type="button">예시로 채워 보기</button>
+      <button class="ghost" id="reset" type="button">처음부터 다시</button>
+    </div>
+  </section>
+
+  <section class="mapwrap" aria-label="관계도">
+    <div class="fig" id="fig">
+      <svg id="map" role="img" aria-label="나를 중심으로 한 크리스마스 관계도"></svg>
+      <div class="pop" id="pop" role="dialog" aria-live="polite">
+        <p id="popText"></p>
+        <div class="row" id="popBtns">
+          <button class="ghost" id="popClose" type="button">닫기</button>
+          <button class="go" id="popGo" type="button">궁합 창구로 가기</button>
+        </div>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+</main>
+
+<script>
+{
+const REL={family:{t:'가족',c:'#e5484d'},friend:{t:'친구',c:'#3fae6e'},love:{t:'연인',c:'#f29bbf'},work:{t:'동료',c:'#e8b84a'},etc:{t:'기타',c:'#dfe6f5'}};
+const LAST={week:'이번 주',month:'이번 달',year:'올해',long:'오래됨'};
+const MAX=10;
+let people=[];let close=3;let picked=null;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+/* snow */
+const snow=$('snow');
+snow.innerHTML=Array.from({length:40},()=>{const s=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s;opacity:${.3+Math.random()*.6}"></i>`}).join('');
+
+/* closeness buttons */
+const flakes=$('flakes');
+const drawFlakes=()=>{flakes.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===close}" aria-label="친한 정도 ${n}" class="${n<=close?'on':''}" data-n="${n}">❄</button>`).join('')};
+flakes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;close=+b.dataset.n;drawFlakes()});
+drawFlakes();
+
+/* legend */
+$('legend').innerHTML=Object.values(REL).map(r=>`<span><i style="background:${r.c}"></i>${r.t}</span>`).join('')+'<span><i style="background:#8893b3;opacity:.5"></i>오래 연락 못 함</span>';
+
+/* list */
+const drawList=()=>{
+  $('list').innerHTML=people.map((p,i)=>`<li><span class="dot" style="background:${REL[p.rel].c}"></span><span class="nm">${esc(p.name)} · ${REL[p.rel].t} · ${LAST[p.last]}</span><button class="x" type="button" data-i="${i}" aria-label="${esc(p.name)} 삭제">×</button></li>`).join('');
+  $('addBtn').disabled=people.length>=MAX;
+};
+$('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;people.splice(+b.dataset.i,1);hidePop();update()});
+
+/* map */
+const svg=$('map'),fig=$('fig');
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const cx=W/2,cy=H/2-10,R=Math.min(W,H)/2-56;
+  const small=W<420;const nr=small?20:26;
+  const n=people.length;
+  let lines='',nodes='';
+  people.forEach((p,i)=>{
+    const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1)+(n%2?0:Math.PI/n/2);
+    const d=R*(1.05-p.close*0.13);
+    const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;
+    const c=REL[p.rel].c;
+    const op=p.last==='long'?.42:p.last==='year'?.72:1;
+    lines+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c}" stroke-opacity="${op*.75}" stroke-width="${p.close*1.4}" stroke-linecap="round" ${p.last==='long'?'stroke-dasharray="4 7"':''}/>`;
+    const capY=y-nr+2;
+    nodes+=`<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="${esc(p.name)}, ${REL[p.rel].t}, 친한 정도 ${p.close}, 마지막 연락 ${LAST[p.last]}" opacity="${op}">
+      <circle cx="${x}" cy="${y+3}" r="${nr}" fill="#0005"/>
+      <circle class="body" cx="${x}" cy="${y}" r="${nr}" fill="${c}" stroke="#ffffff55" stroke-width="1.5"/>
+      <circle cx="${x-nr*.35}" cy="${y-nr*.35}" r="${nr*.28}" fill="#ffffff40"/>
+      ${p.last==='long'||p.last==='year'?`<path d="M${x-nr*.9} ${capY+4} q${nr*.9} -${nr*.75} ${nr*1.8} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0 q-${nr*.3} ${nr*.3} -${nr*.6} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0z" fill="#fff" opacity="${p.last==='long'?.95:.6}"/>`:''}
+      <text x="${x}" y="${y+nr+18}" text-anchor="middle" fill="#f4efe3" font-size="${small?13:15}" font-family="Gowun Dodum, sans-serif">${esc(p.name)}</text>
+    </g>`;
+  });
+  const ring=[.42,.68,.94].map(k=>`<circle cx="${cx}" cy="${cy}" r="${R*k}" fill="none" stroke="#ffffff14" stroke-dasharray="2 6"/>`).join('');
+  const sp=(r1,r2)=>Array.from({length:10},(_,k)=>{const a=-Math.PI/2+k*Math.PI/5,r=k%2?r2:r1;return `${cx+Math.cos(a)*r},${cy+Math.sin(a)*r}`}).join(' ');
+  const star=`<circle cx="${cx}" cy="${cy}" r="${small?40:52}" fill="#f2c14e22"/><polygon points="${sp(small?30:38,small?13:16)}" fill="#f2c14e" stroke="#fff3c4" stroke-width="1.5"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Jua, sans-serif" font-size="${small?15:18}" fill="#3a2a1c">나</text>`;
+  const empty=n?'':`<text x="${cx}" y="${cy+(small?62:82)}" text-anchor="middle" fill="#b9c2dd" font-size="15" font-family="Gowun Dodum, sans-serif">접수 카드에 첫 번째 사람을 적어 보세요</text>`;
+  svg.innerHTML=ring+lines+star+nodes+empty;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* popup */
+const showPop=i=>{
+  picked=i;const p=people[i];
+  $('popText').textContent=`${p.name}님에게 크리스마스 카드를 보낼까요?`;
+  $('popGo').style.display='';
+  $('pop').classList.add('show');
+};
+const hidePop=()=>{$('pop').classList.remove('show');picked=null};
+svg.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)showPop(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPop(+g.dataset.i)}});
+$('popClose').addEventListener('click',hidePop);
+$('popGo').addEventListener('click',()=>{
+  if(picked==null)return;
+  $('popText').textContent=`${people[picked].name}님과의 크리스마스 궁합이 궁금하다면, 위쪽 Match Desk(궁합 창구)로 걸어가 주세요.`;
+  $('popGo').style.display='none';
+});
+
+/* form */
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim();
+  if(!name){$('err').textContent='이름이나 닉네임을 적어 주세요.';$('name').focus();return}
+  if(people.length>=MAX){$('err').textContent='10명까지 접수할 수 있어요.';return}
+  people.push({name,rel:$('rel').value,close,last:$('last').value});
+  $('err').textContent='';$('name').value='';$('name').focus();
+  update();
+});
+$('sample').addEventListener('click',()=>{
+  people=[{name:'엄마',rel:'family',close:5,last:'week'},{name:'지우',rel:'friend',close:4,last:'month'},{name:'하린',rel:'friend',close:3,last:'long'},{name:'민준 선배',rel:'work',close:2,last:'year'},{name:'할머니',rel:'family',close:4,last:'year'},{name:'서윤',rel:'love',close:5,last:'week'}];
+  hidePop();update();
+});
+$('reset').addEventListener('click',()=>{people=[];hidePop();$('err').textContent='';update()});
+
+const update=()=>{drawList();draw()};
+update();
+}
+</script>
+</body>
+</html>
