@@ -228,10 +228,10 @@ const EL=[
  {k:'금',h:'金',c:'#c9a12e',sym:'종',who:'맑고 분명하게 마음을 전하는 사람',act:'크리스마스 마켓에서 오르골 구경하기',gift:'반짝이는 액세서리나 오르골'},
  {k:'수',h:'水',c:'#3b6fd1',sym:'눈사람',who:'조용히 깊게 마음을 쓰는 사람',act:'첫눈 맞으며 밤 산책하기',gift:'손편지와 따뜻한 차 세트'}
 ];
-const TIMES=['자시 (23:30~01:29)','축시 (01:30~03:29)','인시 (03:30~05:29)','묘시 (05:30~07:29)','진시 (07:30~09:29)','사시 (09:30~11:29)','오시 (11:30~13:29)','미시 (13:30~15:29)','신시 (15:30~17:29)','유시 (17:30~19:29)','술시 (19:30~21:29)','해시 (21:30~23:29)'];
+const TIMES=['자시 · 새벽 (00:00~01:29)','축시 (01:30~03:29)','인시 (03:30~05:29)','묘시 (05:30~07:29)','진시 (07:30~09:29)','사시 (09:30~11:29)','오시 (11:30~13:29)','미시 (13:30~15:29)','신시 (15:30~17:29)','유시 (17:30~19:29)','술시 (19:30~21:29)','해시 (21:30~23:29)','자시 · 밤 (23:30~23:59)'];
+const TORDER=[12,0,1,2,3,4,5,6,7,8,9,10,11];
 const SAMHAP=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]],YUKHAP=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
 const REL={family:'가족',friend:'친구',love:'연인',work:'동료',etc:'기타'};
-const TERMS=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jong=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0};
@@ -251,19 +251,33 @@ const buildShelf=()=>{const sh=$('shelf');const W=innerWidth,c=W<600?4:W<1000?6:
 buildShelf();let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(buildShelf,200)});
 
 /* 사주 계산 (절기는 평균 날짜로 근사) */
+/* 절기: 태양 황경을 천문 계산(Meeus 간이식)으로 구해 시각까지 맞춤, 한국 표준시 기준 */
+const D2R=Math.PI/180;
+const sunLon=jd=>{const T=(jd-2451545)/36525;const L0=280.46646+36000.76983*T+.0003032*T*T;const M=(357.52911+35999.05029*T-.0001537*T*T)*D2R;
+  const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);const Om=(125.04-1934.136*T)*D2R;
+  return ((L0+C-.00569-.00478*Math.sin(Om))%360+360)%360};
+const TCACHE={};
+const termJD=(y,deg)=>{const key=y+'|'+deg;if(TCACHE[key])return TCACHE[key];
+  let jd=Date.UTC(y,2,20)/864e5+2440587.5+deg/360*365.2422;if(deg>=270)jd-=365.2422;
+  for(let i=0;i<8;i++){const df=((deg-sunLon(jd))%360+540)%360-180;jd+=df/360*365.2422}
+  return TCACHE[key]=jd};
+const JIE=[[285,1],[315,2],[345,3],[15,4],[45,5],[75,6],[105,7],[135,8],[165,9],[195,10],[225,11],[255,0]];
+const HMID=t=>t===''?12:+t===12?23.75:+t===0?.75:(+t)*2+.5;
 const saju=(date,time)=>{
   const [y,m,d]=date.split('-').map(Number);
-  const sy=(m<2||(m===2&&d<4))?y-1:y;
+  const jd=Date.UTC(y,m-1,d)/864e5+2440587.5+(HMID(time)-9)/24;
+  const sy=jd<termJD(y,315)?y-1:y;
   const yi=((sy-4)%60+60)%60;
   const year={s:yi%10,b:yi%12};
-  let mb=0;for(const [tm,td,b] of TERMS){if(m>tm||(m===tm&&d>=td))mb=b}
-  if(m===1&&d<6)mb=0;
+  let mb=0;for(const [deg,b] of JIE){if(jd>=termJD(y,deg))mb=b}
   const k=(mb-2+12)%12;
   const month={s:((year.s%5)*2+2+k)%10,b:mb};
-  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5);
+  const late=time==='12';
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5)+(late?1:0);
   const gi=((10+days)%60+60)%60;
   const day={s:gi%10,b:gi%12};
-  const hour=time===''?null:{s:((day.s%5)*2+(+time))%10,b:+time};
+  const hb=time===''?null:(late?0:+time);
+  const hour=hb===null?null:{s:((day.s%5)*2+hb)%10,b:hb};
   const cnt=[0,0,0,0,0];
   [year,month,day,hour].forEach(p=>{if(p){cnt[Math.floor(p.s/2)]++;cnt[BR_EL[p.b]]++}});
   return {year,month,day,hour,cnt,el:Math.floor(day.s/2),zod:year.b};
@@ -373,12 +387,12 @@ const step0=()=>{
 
 /* 단계 1: 우표 편지지 */
 const step1=()=>{
-  const tsel=(id,v)=>`<select id="${id}" aria-label="태어난 시간"><option value="">모름</option>${TIMES.map((t,i)=>`<option value="${i}" ${v===String(i)?'selected':''}>${t}</option>`).join('')}</select>`;
+  const tsel=(id,v)=>`<select id="${id}" aria-label="태어난 시간"><option value="">모름</option>${TORDER.map(i=>`<option value="${i}" ${v===String(i)?'selected':''}>${TIMES[i]}</option>`).join('')}</select>`;
   view.innerHTML=`<div class="sheet"><form class="stp" id="f1" novalidate>
     <p class="date">${today()}</p>
     <p class="ln"><span class="to">To.</span><input id="bn" class="nm" maxlength="16" autocomplete="off" aria-label="받는 사람 이름 (성 포함)" placeholder="받는 사람 이름" value="${esc(st.b.name)}"> 에게</p>
     <p class="ln">생일은 <span class="cal"><select id="bc" aria-label="받는 사람 달력">${['solar','lunar','leap'].map((k,i)=>`<option value="${k}" ${st.b.cal===k?'selected':''}>${['양력','음력','음력(윤달)'][i]}</option>`).join('')}</select></span> <input id="by" type="number" inputmode="numeric" min="1920" max="2025" class="yy" aria-label="받는 사람 태어난 해" placeholder="2000" value="${esc(st.b.y||'')}">년 <input id="bm" type="number" inputmode="numeric" min="1" max="12" class="md" aria-label="받는 사람 태어난 달" placeholder="1" value="${esc(st.b.m||'')}">월 <input id="bd" type="number" inputmode="numeric" min="1" max="31" class="md" aria-label="받는 사람 태어난 날" placeholder="1" value="${esc(st.b.d||'')}">일, 태어난 시간은 ${tsel('bt',st.b.time)}</p>
-    <p class="body">올해 크리스마스, 우리 둘의 사주 궁합을 담아 이 편지를 보내요.<br>우리는 <select id="rel" aria-label="관계">${Object.entries(REL).map(([k,v])=>`<option value="${k}" ${k===st.rel?'selected':''}>${v}</option>`).join('')}</select> 사이니까요.</p>
+    <p class="body">올해 크리스마스, 그때 하지 못한 말을 우리 둘의 사주 궁합에 담아 보내요.<br>우리는 <select id="rel" aria-label="관계">${Object.entries(REL).map(([k,v])=>`<option value="${k}" ${k===st.rel?'selected':''}>${v}</option>`).join('')}</select> 사이니까요.</p>
     <p class="ln"><span class="from">From.</span><input id="an" class="nm" maxlength="16" autocomplete="off" aria-label="보내는 사람 이름 (성 포함)" placeholder="보내는 사람 이름" value="${esc(st.a.name)}"></p>
     <p class="ln">내 생일은 <span class="cal"><select id="ac" aria-label="보내는 사람 달력">${['solar','lunar','leap'].map((k,i)=>`<option value="${k}" ${st.a.cal===k?'selected':''}>${['양력','음력','음력(윤달)'][i]}</option>`).join('')}</select></span> <input id="ay" type="number" inputmode="numeric" min="1920" max="2025" class="yy" aria-label="보내는 사람 태어난 해" placeholder="2000" value="${esc(st.a.y||'')}">년 <input id="am" type="number" inputmode="numeric" min="1" max="12" class="md" aria-label="보내는 사람 태어난 달" placeholder="1" value="${esc(st.a.m||'')}">월 <input id="ad" type="number" inputmode="numeric" min="1" max="31" class="md" aria-label="보내는 사람 태어난 날" placeholder="1" value="${esc(st.a.d||'')}">일, 태어난 시간은 ${tsel('at',st.a.time)}</p>
     <p class="err" id="err" role="status"></p>
@@ -403,7 +417,7 @@ const compute=()=>{
   let dS,dT,dL,carol;
   if(A.el===B.el){dS=10;dL='같은 기운';carol='다 같이 부르는 합창 캐럴';dT=`두 사람 모두 <b>${ea.k}(${ea.h})</b>의 기운이에요. 같은 ${ea.sym}처럼 말하지 않아도 마음이 통해요.`}
   else if((A.el+1)%5===B.el){dS=16;dL='상생';carol='따뜻한 어쿠스틱 캐럴';dT=`${esc(an)}님의 <b>${ea.sym}(${ea.h})</b> 기운이 ${esc(bn)}님의 <b>${eb.sym}(${eb.h})</b> 기운을 살려 주는 <b>상생</b>이에요. ${esc(an)}님이 먼저 마음을 건네면 금방 따뜻해져요.`}
-  else if((B.el+1)%5===A.el){dS=16;dL='상생';carol='따뜻한 어쿠스틱 캐럴';dT=`${esc(bn)}님의 <b>${eb.sym}(${eb.h})</b> 기운이 ${esc(an)}님의 <b>${ea.sym}(${ea.h})</b> 기운을 살려 주는 <b>상생</b>이에요. 늘 받기만 했다면 이번엔 먼저 카드를 보내 보세요.`}
+  else if((B.el+1)%5===A.el){dS=16;dL='상생';carol='따뜻한 어쿠스틱 캐럴';dT=`${esc(bn)}님의 <b>${eb.sym}(${eb.h})</b> 기운이 ${esc(an)}님의 <b>${ea.sym}(${ea.h})</b> 기운을 살려 주는 <b>상생</b>이에요. 늘 받기만 했다면 이번엔 먼저 엽서를 보내 보세요.`}
   else{dS=4;dL='상극';carol='리듬이 통통 튀는 재즈 캐럴';dT=`<b>${ea.sym}(${ea.h})</b>과 <b>${eb.sym}(${eb.h})</b>은 서로 부딪히는 <b>상극</b>이에요. 티격태격하지만 그만큼 서로를 단단하게 만들어 줘요.`}
   const pin=l=>l.some(g=>g.includes(A.zod)&&g.includes(B.zod));
   let zS,zT,zL;
@@ -423,8 +437,14 @@ const compute=()=>{
   const pct=Math.round(lo+(hi-lo)*Math.min(raw,25)/25);
   const tier={hug:'찰떡궁합',hands:'손잡고 걷는 궁합',five:'티키타카 궁합',back:'투닥투닥 궁합'}[pose];
   const nick=A.el===B.el?`쌍둥이 ${ea.sym} 듀오`:`${josa(ea.sym,'과','와')} ${eb.sym} 콤비`;
-  const owl={hug:'이 정도면 크리스마스 특급 배달감이에요! 꼭 안아 주세요.',hands:'서로를 잘 아는 두 사람이네요. 카드가 금방 도착하겠어요.',five:'손발이 척척 맞는 사이예요. 같이 놀면 제일 재미있어요.',back:'투닥거려도 결국 서로를 찾는 사이예요. 카드 한 장이면 금방 풀려요.'}[pose];
-  R={A,B,ea,eb,an,bn,dS,dT,dL,zS,zT,zL,cS,cT,carol,pct,pose,tier,nick,owl,no:String(1225000+hash(an+bn+st.a.date+st.b.date)%9999).slice(-4)};
+  const owl={hug:'이렇게 기운이 잘 맞는 사이라면, 먼저 한마디만 건네도 금방 풀려요.',hands:'서로를 잘 아는 두 사람이네요. 엽서가 금방 도착하겠어요.',five:'닮은 만큼 고집도 닮았어요. 오늘은 먼저 손 내미는 쪽이 이기는 거예요.',back:'투닥거려도 결국 서로를 찾는 사이예요. 엽서 한 장이면 금방 풀려요.'}[pose];
+  let why;const gen=(x,y)=>(x+1)%5===y;
+  if(A.el===B.el)why=`두 사람 모두 ${ea.k}(${ea.h}) 기운이라 고집도 같은 방향으로 세요. 서로 상대가 먼저 양보해 주길 기다리다 말이 엇갈렸을 수 있어요.`;
+  else if(gen(A.el,B.el)||gen(B.el,A.el)){const [g,r2]=gen(A.el,B.el)?[an,bn]:[bn,an];why=`${g}님은 늘 먼저 챙겨 주는 쪽이고, ${r2}님은 받는 데 익숙한 쪽이에요. 주는 쪽엔 서운함이 쌓이고 받는 쪽은 그걸 늦게 알아채서, 작은 일에도 크게 부딪혔을 수 있어요.`}
+  else{const [x,t]=(A.el+2)%5===B.el?[an,bn]:[bn,an];why=`${x}님의 기운이 ${t}님의 기운을 누르는 상극이에요. ${x}님은 솔직하게 말했을 뿐인데, ${t}님에게는 그 말이 생각보다 아프게 닿았을 수 있어요.`}
+  if(zL==='충')why+=` 게다가 ${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 서로 마주 보는 충이라, 한번 부딪히면 더 크게 느껴져요.`;
+  const sorry=['내가 너무 내 생각만 했던 것 같아. 미안해, 우리 예전처럼 지내자.','그땐 내가 너무 욱했어. 진심 아니었어, 정말 미안해.','오래 생각해 봤는데, 네가 없으니까 허전하더라. 내가 먼저 미안하다고 할게.','내 말이 너무 날카로웠지. 상처 줘서 미안해.','말은 못 했지만 계속 마음에 걸렸어. 미안하고, 보고 싶어.'][A.el];
+  R={A,B,ea,eb,an,bn,dS,dT,dL,zS,zT,zL,cS,cT,carol,pct,pose,tier,nick,owl,why,sorry,no:String(1225000+hash(an+bn+st.a.date+st.b.date)%9999).slice(-4)};
 };
 
 /* 긴 풀이 문장 */
@@ -486,14 +506,16 @@ const step2=()=>{
 
     <h3>두 사람의 기운이 만나면</h3>${rel}
     <h3>띠로 보는 궁합</h3>${ZL}
+    <h3>우리가 부딪힌 이유</h3><p>${esc(r.why)}</p>
     <h3>서로를 채워 주는 부분</h3><p>${r.cT} 사주에서는 한쪽에 부족한 기운을 다른 쪽이 가지고 있으면, 함께 있을 때 자연스럽게 균형이 맞춰진다고 봐요.</p>
 
     <h3>함께하면 좋은 크리스마스</h3><p>올해 크리스마스에는 <b>${r.ea.act}</b>를 추천해요. ${esc(r.an)}님의 ${r.ea.sym} 기운이 가장 편안해지는 방식이라, 두 사람 모두 자연스럽게 웃게 될 거예요. 거창하지 않아도 괜찮아요. 함께 보낸 시간이 그대로 선물이 되니까요.</p>
 
     <h3>${esc(r.bn)}님에게 어울리는 선물</h3><p>${esc(r.bn)}님은 ${GIFTWHY[B.el]}. 그래서 <b>${r.eb.gift}</b>를 추천해요. 선물과 함께 짧은 손편지 한 줄을 붙이면 ${r.eb.sym} 같은 ${esc(r.bn)}님의 마음에 오래 남을 거예요.</p>
+    <h3>먼저 건넬 화해 한마디</h3><p style="font-size:1.1em;padding:10px 14px;border-left:4px solid #c8363b;background:#c8363b10">“${esc(r.sorry)}”</p>
     <p class="owl2">${r.owl} 오늘 밤, 이 편지가 ${esc(r.bn)}님에게 꼭 닿기를 바랄게요.</p>
     <p class="sign2">크리스마스 우체국장 부엉이 드림</p>
-    <p class="ps">절기는 평균 날짜로, 자정 전후 시간은 단순하게 계산한 재미용 사주예요.</p>
+    <p class="ps">절기 시각을 천문 계산으로 구해 연·월주를 나누고, 시간은 한국 경도에 맞춘 시진(자시 23:30부터 다음 날)으로 본 재미용 사주예요.</p>
     <div class="ltr-end"><button class="pen" id="back" type="button">← 편지 다시 쓰기</button><button class="wax" id="print" type="button">영수증<br>뽑기</button></div>
   </div></article>`;
   $('back').addEventListener('click',()=>{st.step=1;render()});
@@ -510,8 +532,8 @@ const rows=()=>{const r=R;return [
  {l:r.bn,r:`${STEM_K[r.B.day.s]}${r.eb.k} ${r.eb.sym} · ${ZOD[r.B.zod]}띠`},{hr:1},
  {l:'오행 궁합 ('+r.dL+')',r:'+'+r.dS},{l:'띠 궁합 ('+r.zL+')',r:(r.zS>=0?'+':'')+r.zS},{l:'기운 보완',r:'+'+r.cS},{hr:1},
  {l:'TOTAL',r:r.pct+'%',bold:1},{c:r.tier+' · '+r.nick},{hr:1},
- {p:'함께할 일: '+r.ea.act},{p:r.bn+'님 선물: '+r.eb.gift},{hr:1},
- {code:1},{c:'MERRY CHRISTMAS · THANK YOU'}
+ {p:'함께할 일: '+r.ea.act},{p:r.bn+'님 선물: '+r.eb.gift},{p:'화해 한마디: "'+r.sorry+'"'},{hr:1},
+ {code:1},{c:'MERRY CHRISTMAS · 마음 배달 완료'}
 ]};
 
 /* 단계 3 */
