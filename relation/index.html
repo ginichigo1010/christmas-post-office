@@ -85,7 +85,7 @@ ul.people .x{border:0;background:none;color:#9b8466;font-size:20px;min-width:44p
 <main>
   <section class="card" aria-labelledby="formTitle">
     <h2 id="formTitle">우체부 접수 카드</h2>
-    <p class="hint">올해 고마웠던 사람, 보고 싶은 사람을 한 명씩 접수해 주세요. 최대 10명까지 가능해요.</p>
+    <p class="hint">올해 다투고 아직 화해하지 못한 사람을 한 명씩 접수해 주세요. 친구, 가족, 연인 누구든 괜찮아요. 최대 10명까지 가능해요.</p>
     <form id="f" novalidate>
       <label for="name">이름 또는 닉네임</label>
       <input id="name" maxlength="12" autocomplete="off" placeholder="예: 지우">
@@ -97,13 +97,22 @@ ul.people .x{border:0;background:none;color:#9b8466;font-size:20px;min-width:44p
         <option value="work">동료</option>
         <option value="etc">기타</option>
       </select>
-      <label id="closeLbl">친한 정도</label>
+      <label id="closeLbl">원래 얼마나 친했나요?</label>
       <div class="flakes" id="flakes" role="radiogroup" aria-labelledby="closeLbl"></div>
-      <label for="last">마지막 연락</label>
+      <label for="why">다툰 이유</label>
+      <select id="why">
+        <option value="word">말실수</option>
+        <option value="mis">오해</option>
+        <option value="hurt" selected>서운함</option>
+        <option value="pride">자존심</option>
+        <option value="call">연락 소홀</option>
+        <option value="etc">기타</option>
+      </select>
+      <label for="last">싸운 지 얼마나 됐나요?</label>
       <select id="last">
+        <option value="day">어제·오늘</option>
         <option value="week">이번 주</option>
         <option value="month">이번 달</option>
-        <option value="year">올해</option>
         <option value="long">오래됨</option>
       </select>
       <button class="go" id="addBtn" type="submit">접수하기</button>
@@ -118,7 +127,7 @@ ul.people .x{border:0;background:none;color:#9b8466;font-size:20px;min-width:44p
 
   <section class="mapwrap" aria-label="관계도">
     <div class="fig" id="fig">
-      <svg id="map" role="img" aria-label="나를 중심으로 한 크리스마스 관계도"></svg>
+      <svg id="map" role="img" aria-label="나와 다툰 사람들을 보여 주는 크리스마스 관계도"></svg>
       <div class="pop" id="pop" role="dialog" aria-live="polite">
         <p id="popText"></p>
         <div class="row" id="popBtns">
@@ -134,7 +143,8 @@ ul.people .x{border:0;background:none;color:#9b8466;font-size:20px;min-width:44p
 <script>
 {
 const REL={family:{t:'가족',c:'#e5484d'},friend:{t:'친구',c:'#3fae6e'},love:{t:'연인',c:'#f29bbf'},work:{t:'동료',c:'#e8b84a'},etc:{t:'기타',c:'#dfe6f5'}};
-const LAST={week:'이번 주',month:'이번 달',year:'올해',long:'오래됨'};
+const LAST={day:'어제·오늘',week:'이번 주',month:'이번 달',long:'오래됨'};
+const WHY={word:'말실수',mis:'오해',hurt:'서운함',pride:'자존심',call:'연락 소홀',etc:'기타'};
 const MAX=10;
 let people=[];let close=3;let picked=null;
 
@@ -152,11 +162,11 @@ flakes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 drawFlakes();
 
 /* legend */
-$('legend').innerHTML=Object.values(REL).map(r=>`<span><i style="background:${r.c}"></i>${r.t}</span>`).join('')+'<span><i style="background:#8893b3;opacity:.5"></i>오래 연락 못 함</span>';
+$('legend').innerHTML=Object.values(REL).map(r=>`<span><i style="background:${r.c}"></i>${r.t}</span>`).join('')+'<span><svg width="26" height="12" aria-hidden="true"><path d="M1 6h8l3-5 3 10 3-5h7" fill="none" stroke="#f4efe3" stroke-width="2"/></svg>금 간 선 = 다툰 사이</span><span><i style="background:#8893b3;opacity:.5"></i>싸운 지 오래됨</span>';
 
 /* list */
 const drawList=()=>{
-  $('list').innerHTML=people.map((p,i)=>`<li><span class="dot" style="background:${REL[p.rel].c}"></span><span class="nm">${esc(p.name)} · ${REL[p.rel].t} · ${LAST[p.last]}</span><button class="x" type="button" data-i="${i}" aria-label="${esc(p.name)} 삭제">×</button></li>`).join('');
+  $('list').innerHTML=people.map((p,i)=>`<li><span class="dot" style="background:${REL[p.rel].c}"></span><span class="nm">${esc(p.name)} · ${REL[p.rel].t} · ${WHY[p.why]} · ${LAST[p.last]}</span><button class="x" type="button" data-i="${i}" aria-label="${esc(p.name)} 삭제">×</button></li>`).join('');
   $('addBtn').disabled=people.length>=MAX;
 };
 $('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;people.splice(+b.dataset.i,1);hidePop();update()});
@@ -171,17 +181,24 @@ const draw=()=>{
   let lines='',nodes='';
   people.forEach((p,i)=>{
     const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1)+(n%2?0:Math.PI/n/2);
-    const d=R*(1.05-p.close*0.13);
+    const d=R*(1.08-p.close*0.1);
     const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;
     const c=REL[p.rel].c;
-    const op=p.last==='long'?.42:p.last==='year'?.72:1;
-    lines+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c}" stroke-opacity="${op*.75}" stroke-width="${p.close*1.4}" stroke-linecap="round" ${p.last==='long'?'stroke-dasharray="4 7"':''}/>`;
+    const op=p.last==='long'?.42:p.last==='month'?.72:1;
+    const L=(t)=>[cx+(x-cx)*t,cy+(y-cy)*t];
+    const t0=(small?42:54)/d,t1=1-(nr+4)/d,tm=(t0+t1)/2,tw=Math.min(.12,(t1-t0)*.3);
+    const [x1,y1]=L(tm-tw),[x2,y2]=L(tm+tw);
+    const ux=(x-cx)/d,uy=(y-cy)/d,nx=-uy,ny=ux,dash=p.last==='long'?'stroke-dasharray="4 7"':'';
+    const seg=(ax,ay,bx,by)=>`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${c}" stroke-opacity="${op*.75}" stroke-width="${p.close*1.4}" stroke-linecap="round" ${dash}/>`;
+    const k=Math.hypot(x2-x1,y2-y1)/4,z=6+p.close;
+    const crack=`<path d="M${x1} ${y1} L${x1+ux*k+nx*z} ${y1+uy*k+ny*z} L${x1+ux*2*k-nx*z} ${y1+uy*2*k-ny*z} L${x1+ux*3*k+nx*z} ${y1+uy*3*k+ny*z} L${x2} ${y2}" fill="none" stroke="${p.last==='day'?'#ff6b6b':'#f4efe3'}" stroke-opacity="${op}" stroke-width="2" stroke-linejoin="round"/>`;
+    lines+=seg(cx,cy,x1,y1)+crack+seg(x2,y2,x,y);
     const capY=y-nr+2;
-    nodes+=`<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="${esc(p.name)}, ${REL[p.rel].t}, 친한 정도 ${p.close}, 마지막 연락 ${LAST[p.last]}" opacity="${op}">
+    nodes+=`<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="${esc(p.name)}, ${REL[p.rel].t}, 원래 친한 정도 ${p.close}, 다툰 이유 ${WHY[p.why]}, 싸운 지 ${LAST[p.last]}" opacity="${op}">
       <circle cx="${x}" cy="${y+3}" r="${nr}" fill="#0005"/>
       <circle class="body" cx="${x}" cy="${y}" r="${nr}" fill="${c}" stroke="#ffffff55" stroke-width="1.5"/>
       <circle cx="${x-nr*.35}" cy="${y-nr*.35}" r="${nr*.28}" fill="#ffffff40"/>
-      ${p.last==='long'||p.last==='year'?`<path d="M${x-nr*.9} ${capY+4} q${nr*.9} -${nr*.75} ${nr*1.8} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0 q-${nr*.3} ${nr*.3} -${nr*.6} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0z" fill="#fff" opacity="${p.last==='long'?.95:.6}"/>`:''}
+      ${p.last==='long'||p.last==='month'?`<path d="M${x-nr*.9} ${capY+4} q${nr*.9} -${nr*.75} ${nr*1.8} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0 q-${nr*.3} ${nr*.3} -${nr*.6} 0 q-${nr*.3} ${nr*.25} -${nr*.6} 0z" fill="#fff" opacity="${p.last==='long'?.95:.6}"/>`:''}
       <text x="${x}" y="${y+nr+18}" text-anchor="middle" fill="#f4efe3" font-size="${small?13:15}" font-family="Gowun Dodum, sans-serif">${esc(p.name)}</text>
     </g>`;
   });
@@ -196,7 +213,7 @@ const ro=new ResizeObserver(draw);ro.observe(fig);
 /* popup */
 const showPop=i=>{
   picked=i;const p=people[i];
-  $('popText').textContent=`${p.name}님에게 크리스마스 카드를 보낼까요?`;
+  $('popText').textContent=`${p.name}님에게 화해 엽서를 보낼까요?`;
   $('popGo').style.display='';
   $('pop').classList.add('show');
 };
@@ -206,7 +223,7 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.ke
 $('popClose').addEventListener('click',hidePop);
 $('popGo').addEventListener('click',()=>{
   if(picked==null)return;
-  $('popText').textContent=`${people[picked].name}님과의 크리스마스 궁합이 궁금하다면, 위쪽 Match Desk(궁합 창구)로 걸어가 주세요.`;
+  $('popText').textContent=`${people[picked].name}님과 왜 부딪혔는지, 다음 방 궁합 창구(Match Desk)에서 사주로 알아봐요.`;
   $('popGo').style.display='none';
 });
 
@@ -216,12 +233,12 @@ $('f').addEventListener('submit',e=>{
   const name=$('name').value.trim();
   if(!name){$('err').textContent='이름이나 닉네임을 적어 주세요.';$('name').focus();return}
   if(people.length>=MAX){$('err').textContent='10명까지 접수할 수 있어요.';return}
-  people.push({name,rel:$('rel').value,close,last:$('last').value});
+  people.push({name,rel:$('rel').value,close,why:$('why').value,last:$('last').value});
   $('err').textContent='';$('name').value='';$('name').focus();
   update();
 });
 $('sample').addEventListener('click',()=>{
-  people=[{name:'엄마',rel:'family',close:5,last:'week'},{name:'지우',rel:'friend',close:4,last:'month'},{name:'하린',rel:'friend',close:3,last:'long'},{name:'민준 선배',rel:'work',close:2,last:'year'},{name:'할머니',rel:'family',close:4,last:'year'},{name:'서윤',rel:'love',close:5,last:'week'}];
+  people=[{name:'엄마',rel:'family',close:5,why:'word',last:'day'},{name:'지우',rel:'friend',close:4,why:'mis',last:'week'},{name:'서윤',rel:'love',close:5,why:'hurt',last:'week'},{name:'하린',rel:'friend',close:3,why:'call',last:'long'},{name:'아빠',rel:'family',close:4,why:'pride',last:'month'}];
   hidePop();update();
 });
 $('reset').addEventListener('click',()=>{people=[];hidePop();$('err').textContent='';update()});
