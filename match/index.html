@@ -446,8 +446,10 @@ const compute=()=>{
   else if(gen(A.el,B.el)||gen(B.el,A.el)){const [g,r2]=gen(A.el,B.el)?[an,bn]:[bn,an];why=`${g}님은 늘 먼저 챙겨 주는 쪽이고, ${r2}님은 받는 데 익숙한 쪽이에요. 주는 쪽엔 서운함이 쌓이고 받는 쪽은 그걸 늦게 알아채서, 작은 일에도 크게 부딪혔을 수 있어요.`}
   else{const [x,t]=(A.el+2)%5===B.el?[an,bn]:[bn,an];why=`${x}님의 기운이 ${t}님의 기운을 누르는 상극이에요. ${x}님은 솔직하게 말했을 뿐인데, ${t}님에게는 그 말이 생각보다 아프게 닿았을 수 있어요.`}
   if(zL==='충')why+=` 게다가 ${ZOD[A.zod]}띠와 ${ZOD[B.zod]}띠는 서로 마주 보는 충이라, 한번 부딪히면 더 크게 느껴져요.`;
+  const tgAB=tenGod(A.day.s,Math.floor(B.day.s/2),B.day.s%2===0),tgBA=tenGod(B.day.s,Math.floor(A.day.s/2),A.day.s%2===0);
+  why+=` 십성으로 보면 ${bn}님은 ${an}님에게 ${josa(tgAB,'이라서','라서')} ${an}님은 ${TGREL[tgAB][1]}. ${an}님은 ${bn}님에게 ${josa(tgBA,'이라서','라서')} ${bn}님은 ${TGREL[tgBA][1]}.`;
   const sorry=['내가 너무 내 생각만 했던 것 같아. 미안해, 우리 예전처럼 지내자.','그땐 내가 너무 욱했어. 진심 아니었어, 정말 미안해.','오래 생각해 봤는데, 네가 없으니까 허전하더라. 내가 먼저 미안하다고 할게.','내 말이 너무 날카로웠지. 상처 줘서 미안해.','말은 못 했지만 계속 마음에 걸렸어. 미안하고, 보고 싶어.'][A.el];
-  R={A,B,ea,eb,an,bn,dS,dT,dL,zS,zT,zL,cS,cT,carol,pct,pose,tier,nick,owl,why,sorry,no:String(1225000+hash(an+bn+st.a.date+st.b.date)%9999).slice(-4)};
+  R={A,B,ea,eb,an,bn,dS,dT,dL,zS,zT,zL,cS,cT,carol,pct,pose,tier,nick,owl,why,sorry,tgAB,tgBA,no:String(1225000+hash(an+bn+st.a.date+st.b.date)%9999).slice(-4)};
 };
 
 /* 긴 풀이 문장 */
@@ -463,14 +465,31 @@ const GEN={'0-1':'트리 장작이 촛불을 더 오래 타오르게 하듯','1-
 const CLASH={'0-2':'트리 뿌리가 진저쿠키 집 바닥을 파고드는 것처럼','2-4':'진저쿠키 집이 눈 녹은 물길을 막아서는 것처럼','4-1':'눈사람이 촛불 곁에 가면 촛불이 꺼질까 걱정되는 것처럼','1-3':'촛불의 열기가 종을 달구는 것처럼','3-0':'종을 만든 쇠가 트리 가지를 다듬는 것처럼'};
 const GIFTWHY=['오래 곁에 두고 볼 수 있는 선물을 좋아해요','분위기를 환하게 만드는 선물에 기뻐해요','몸과 마음을 포근하게 감싸 주는 선물을 좋아해요','작아도 반짝이고 의미가 분명한 선물을 좋아해요','마음이 담긴 글과 조용한 시간을 선물로 느껴요'];
 
+/* 십성: 일간(나)을 기준으로 다른 글자가 어떤 관계인지 (도깨비2 manseryeok.ts 방식) */
+const STEM_SYM=['거목(큰 나무)','화초(유연한 덩굴)','태양(강렬한 빛)','촛불(은은한 불꽃)','큰 산(묵직한 대지)','비옥한 땅(옥토)','원석(강철과 바위)','보석(예리한 세공)','큰 바다(깊은 강물)','단비(맑은 시냇물)'];
+const tenGod=(ds,tEl,tYang)=>{const dEl=Math.floor(ds/2),same=(ds%2===0)===tYang;
+  if(tEl===dEl)return same?'비견':'겁재';if((dEl+1)%5===tEl)return same?'식신':'상관';if((dEl+2)%5===tEl)return same?'편재':'정재';if((tEl+2)%5===dEl)return same?'편관':'정관';return same?'편인':'정인'};
+const tgS=(ds,s2)=>tenGod(ds,Math.floor(s2/2),s2%2===0),tgB=(ds,b)=>tenGod(ds,BR_EL[b],b%2===0);
+const TGREL={
+ '비견':['나란히 걷는 친구 같은 사람이에요. 대등해서 편한 사이죠.','서로 지기 싫어서 자존심 싸움이 되기 쉬워요'],
+ '겁재':['닮았지만 은근히 경쟁하게 되는 사람이에요.','내 몫을 빼앗긴다고 느끼는 순간 서운함이 커져요'],
+ '식신':['마음을 편하게 표현하고 챙겨 주게 되는 사람이에요.','너무 편해서 무심하게 툭 던진 말이 상처가 될 수 있어요'],
+ '상관':['할 말을 다 하게 되는, 솔직해지는 상대예요.','솔직함이 지나쳐 말이 날카로워지기 쉬워요'],
+ '편재':['자꾸 신경 쓰이고 끌리는 사람이에요.','내 뜻대로 움직여 주길 바라다 부딪힐 수 있어요'],
+ '정재':['아끼고 책임지고 싶은, 안정적인 사람이에요.','챙기는 만큼 잔소리가 늘어 다툼이 되기도 해요'],
+ '편관':['나를 긴장하게 하고 단련시키는 사람이에요.','압박받는다고 느끼면 반발심이 먼저 올라와요'],
+ '정관':['존중하게 되고 기준을 지키고 싶어지는 사람이에요.','실망시키기 싫어서 서운한 말을 속으로 삼키게 돼요'],
+ '편인':['말없이도 묘하게 기대게 되는 사람이에요.','알아서 알아주길 바라다 오해가 쌓이기 쉬워요'],
+ '정인':['나를 보살펴 주고 품어 주는 사람이에요.','받는 데 익숙해져 고마움을 말하지 않으면 상대가 지쳐요']};
+const ye=w=>w+(jong(w)?'이에요':'예요');
 const personText=(name,P,e)=>{
   const c=P.cnt,mx=c.indexOf(Math.max(...c)),mn=c.indexOf(Math.min(...c));
   const hourT=P.hour?'':' 태어난 시간을 몰라서 시주는 비워 두고 봤어요.';
-  return `<p>${esc(name)}님의 일간은 <b style="color:${e.c}">${STEM_K[P.day.s]}${e.k}(${STEM_H[P.day.s]}${e.h})</b>, 크리스마스로 치면 <b>${e.sym}</b>예요. ${LONG[P.el]}</p>
+  return `<p>${esc(name)}님의 일간은 <b style="color:${e.c}">${STEM_K[P.day.s]}${e.k}(${STEM_H[P.day.s]}${e.h})</b>, 크리스마스로 치면 <b>${e.sym}</b>예요. 명리로는 <b>${STEM_SYM[P.day.s]}</b>의 기운이죠. ${LONG[P.el]}</p>
   <p>사주 전체를 보면 <b style="color:${EL[mx].c}">${EL[mx].k}</b> 기운이 가장 많아서 ${STRONG[mx]}. 반대로 <b style="color:${EL[mn].c}">${EL[mn].k}</b> 기운은 적은 편이라 ${WEAK[mn]}.${hourT}</p>`;
 };
 const pillarsHtml=P=>{
-  const col=(lb,p,day)=>p?`<div class="pc${day?' day':''}"><span>${lb}</span><b style="color:${EL[Math.floor(p.s/2)].c}">${STEM_H[p.s]}</b><b style="color:${EL[BR_EL[p.b]].c}">${BR_H[p.b]}</b><small>${STEM_K[p.s]}${BR_K[p.b]}</small></div>`
+  const col=(lb,p,day)=>p?`<div class="pc${day?' day':''}"><span>${lb}</span><b style="color:${EL[Math.floor(p.s/2)].c}">${STEM_H[p.s]}</b><b style="color:${EL[BR_EL[p.b]].c}">${BR_H[p.b]}</b><small>${STEM_K[p.s]}${BR_K[p.b]}</small><small style="display:block;font-size:10px;opacity:.75">${day?'나':tgS(P.day.s,p.s)}·${tgB(P.day.s,p.b)}</small></div>`
     :`<div class="pc"><span>${lb}</span><b style="color:#b6aa95">?</b><b style="color:#b6aa95">?</b><small>모름</small></div>`;
   return `<div class="pcs">${col('시',P.hour)}${col('일',P.day,true)}${col('월',P.month)}${col('년',P.year)}</div>
   <p class="dots">${EL.map((e,i)=>`<span><i style="background:${e.c}"></i>${e.k} ${P.cnt[i]}</span>`).join('')}</p>`;
@@ -509,6 +528,7 @@ const step2=()=>{
 
     <h3>두 사람의 기운이 만나면</h3>${rel}
     <h3>띠로 보는 궁합</h3>${ZL}
+    <h3>십성으로 보는 두 사람</h3><p>사주에서는 내 일간을 기준으로 상대의 일간이 어떤 자리(십성)에 오는지로 관계를 봐요.</p><p>${esc(r.bn)}님은 ${esc(r.an)}님에게 <b>${ye(r.tgAB)}</b>. ${TGREL[r.tgAB][0]}</p><p>반대로 ${esc(r.an)}님은 ${esc(r.bn)}님에게 <b>${ye(r.tgBA)}</b>. ${TGREL[r.tgBA][0]}</p>
     <h3>우리가 부딪힌 이유</h3><p>${esc(r.why)}</p>
     <h3>서로를 채워 주는 부분</h3><p>${r.cT} 사주에서는 한쪽에 부족한 기운을 다른 쪽이 가지고 있으면, 함께 있을 때 자연스럽게 균형이 맞춰진다고 봐요.</p>
 
@@ -533,7 +553,7 @@ const rows=()=>{const r=R;return [
  {l:'보내는 사람',r:r.an},{l:'받는 사람',r:r.bn},{l:'관계',r:REL[st.rel]},{hr:1},
  {l:r.an,r:`${STEM_K[r.A.day.s]}${r.ea.k} ${r.ea.sym} · ${ZOD[r.A.zod]}띠`},
  {l:r.bn,r:`${STEM_K[r.B.day.s]}${r.eb.k} ${r.eb.sym} · ${ZOD[r.B.zod]}띠`},{hr:1},
- {l:'오행 궁합 ('+r.dL+')',r:'+'+r.dS},{l:'띠 궁합 ('+r.zL+')',r:(r.zS>=0?'+':'')+r.zS},{l:'기운 보완',r:'+'+r.cS},{hr:1},
+ {l:'오행 궁합 ('+r.dL+')',r:'+'+r.dS},{l:'띠 궁합 ('+r.zL+')',r:(r.zS>=0?'+':'')+r.zS},{l:'기운 보완',r:'+'+r.cS},{l:'십성 궁합',r:r.tgAB+' · '+r.tgBA},{hr:1},
  {l:'TOTAL',r:r.pct+'%',bold:1},{c:r.tier+' · '+r.nick},{hr:1},
  {p:'함께할 일: '+r.ea.act},{p:r.bn+'님 선물: '+r.eb.gift},{p:'화해 한마디: "'+r.sorry+'"'},{hr:1},
  {code:1},{c:'MERRY CHRISTMAS · 마음 배달 완료'}
